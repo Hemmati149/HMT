@@ -20236,5 +20236,20 @@ var h=(location.hash||"").replace("#","");if(M[h]){location.replace(M[h]);return
 function wrap(){var o=window.showView;if(typeof o!=="function"||o.__hmt)return;var n=function(id){var x=M[id];if(x){location.href=x;return}return o.apply(this,arguments)};n.__hmt=1;window.showView=n}
 wrap();setTimeout(wrap,0);setTimeout(wrap,800);window.addEventListener("load",function(){wrap();setTimeout(wrap,300)});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-view],[data-go]");if(!b)return;var x=M[b.getAttribute("data-view")||b.getAttribute("data-go")];if(x){e.preventDefault();e.stopImmediatePropagation();location.href=x}},true);})();</script>
+
+<style id="HMT_RADAR_ONLY_CSS">
+.node.n-groups,.node.n-book,.node.n-path,.node.n-legacy,.node.n-channels,.node.n-vip,.node.n-rates{display:none!important}
+#poem,#ticker-wrap,.hmw-head,.hmw-grid,.hmw-foot,.hmw-tickerbar,#hmt-modern-widget{display:none!important}
+section.view-panel:not(#view-radar){display:none!important}
+</style>
+<script id="HMT_ARCH_REDIRECT_V1">
+(function(){
+  var map={'view-legacy':'/gates/legacy.html','view-articles':'/gates/writing.html','view-book':'/gates/writing.html','view-settings':'/owner-panel.html','view-portfolio':'/gates/nakhoda.html','view-markets':'/gates/markets.html','view-groups':'/gates/markets.html','view-channels':'/gates/network.html','view-rates':'/prices.html','view-vip':'/vip.html','view-vipdesk':'/vip.html','view-liveboard':'/market.html'};
+  document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-view]');if(!t)return;var v=t.getAttribute('data-view');if(map[v]){e.preventDefault();e.stopPropagation();location.href=map[v];}},true);
+  function ensureDeck(){if(document.getElementById('hmtDeckLink'))return;var a=document.createElement('a');a.id='hmtDeckLink';a.href='/dashboard.html';a.textContent='عرشه فرماندهی';a.style.cssText='position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:10050;padding:8px 12px;border-radius:999px;background:linear-gradient(180deg,#fbe08c,#c4881d);color:#1a1200;font:800 .75rem Vazirmatn,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45)';document.body.appendChild(a);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensureDeck);else ensureDeck();
+})();
+</script>
+
 </body>
 </html>
