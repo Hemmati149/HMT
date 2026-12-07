@@ -1,0 +1,3 @@
+ALTER TABLE users ADD COLUMN tier_expires_at TEXT;
+CREATE TABLE IF NOT EXISTS invite_codes (id INTEGER PRIMARY KEY AUTOINCREMENT, code_hash TEXT UNIQUE NOT NULL, hint TEXT NOT NULL, tier TEXT NOT NULL CHECK(tier IN ('member','supporter','vip','plus','proplus')), days INTEGER, max_uses INTEGER NOT NULL DEFAULT 1, uses INTEGER NOT NULL DEFAULT 0, expires_at TEXT, note TEXT, disabled INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS invite_redemptions (id INTEGER PRIMARY KEY AUTOINCREMENT, invite_id INTEGER NOT NULL REFERENCES invite_codes(id), user_id INTEGER NOT NULL REFERENCES users(id), at TEXT NOT NULL);

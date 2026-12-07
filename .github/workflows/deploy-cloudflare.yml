@@ -1,0 +1,48 @@
+name: HMT12856 Cloudflare Pages deployment
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hmt12856-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify repository layout
+        run: |
+          test -f index.html
+          test -f wrangler.toml
+          test -f package.json
+          test -f tools/deploy-cloudflare.mjs
+          test -d functions
+          test -d migrations
+
+      - name: Provision Cloudflare resources, run tests, and deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          HMT_OWNER_USER: ${{ secrets.HMT_OWNER_USER }}
+          HMT_OWNER_PASSWORD: ${{ secrets.HMT_OWNER_PASSWORD }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$HMT_OWNER_USER"
+          test -n "$HMT_OWNER_PASSWORD"
+          npm run deploy

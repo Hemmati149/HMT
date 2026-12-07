@@ -1,0 +1,72 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اتاق تصمیم‌گیری پرتفوی · ناخدای پرتفوی</title><meta name="description" content="ثبت دارایی، محاسبه سود و زیان، ترکیب پرتفوی، مقایسه دارایی‌ها و سنجش ریسک.">
+<link rel="canonical" href="https://hmt12856.pages.dev/decision.html">
+<style>
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#01100f;color:#e6fff7;padding:14px;line-height:1.7}
+h1{font-size:1.2rem;color:#f2bb3c;margin:4px 0}h2{font-size:1rem;color:#9dffe9;margin:14px 0 6px}
+.box{background:#06201d;border:1px solid #1d5c52;border-radius:14px;padding:12px;margin:10px 0}
+input,button{font:inherit;padding:9px;border-radius:8px;border:1px solid #2a6b60;background:#021614;color:#e6fff7;box-sizing:border-box;width:100%;margin:3px 0}
+button{background:linear-gradient(180deg,#fbe08c,#c4881d);color:#2a1a02;font-weight:800;border:0;cursor:pointer}
+button.g{background:#021614;color:#9dffe9;border:1px solid #2a6b60;width:auto;padding:6px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:.82rem;display:block;overflow-x:auto}
+td,th{padding:6px;border-bottom:1px solid #123d37;text-align:right;white-space:nowrap}
+.pos{color:#3ee08f}.neg{color:#ff6b6b}.msg{color:#f0b429;font-size:.85rem;min-height:1.2em}
+.card{background:#021614;border-radius:10px;padding:8px;text-align:center}.card b{display:block;font-size:1.05rem}
+</style><script src="/js/hmt-store.js"></script>
+<script src="/js/engines/portfolio-engine.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/hmt-theme.css"></head><body>
+<a href="/" style="color:#9dffe9">← بازگشت به سایت</a>
+<h1>اتاق تصمیم‌گیری پرتفوی</h1>
+<p style="font-size:.85rem;color:#b8c4d9">قیمت روز را خودتان از منبع معتبر وارد کنید. اگر سرور کاربر در دسترس نباشد، داده فقط در همین مرورگر می‌ماند و به‌عنوان قیمت زنده معرفی نمی‌شود. این ابزار توصیه خرید یا فروش نیست.</p>
+<div class="box"><h2>ثبت دارایی</h2>
+<div class="grid"><input id="sym" placeholder="نماد (مثلاً فولاد)"><input id="qty" inputmode="decimal" placeholder="تعداد"><input id="cost" inputmode="decimal" placeholder="قیمت خرید هر واحد"><button id="add">افزودن</button></div>
+<div class="msg" id="m1"></div></div>
+<div class="box"><h2>وضعیت پرتفوی</h2>
+<div class="grid" id="sum"></div>
+<h2>دارایی‌ها و قیمت فعلی</h2><div id="rows"></div>
+<h2>سنجش ریسک</h2><div id="risk"></div>
+<h2>مقایسه دارایی‌ها (بازدهی)</h2><div id="cmp"></div>
+</div>
+<script>
+(function(){
+var state={holdings:[]},prices={};
+function fmt(n){return isFinite(n)?Math.round(n).toLocaleString('fa-IR'):'—';}
+function api(body){return HMTStore.call(body);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function val(h){var p=prices[h.id];return isFinite(p)&&p>0?p*h.qty:NaN;}
+function render(){
+  var tot=0,cost=0,priced=0;
+  state.holdings.forEach(function(h){cost+=h.cost*h.qty;var v=val(h);if(isFinite(v)){tot+=v;priced++;}});
+  var pl=tot-cost,plp=cost>0?pl/cost*100:NaN;
+  document.getElementById('sum').innerHTML=
+    '<div class="card">ارزش کل<b>'+fmt(tot)+'</b></div><div class="card">بهای تمام‌شده<b>'+fmt(cost)+'</b></div>'+
+    '<div class="card">سود/زیان<b class="'+(pl>=0?'pos':'neg')+'">'+fmt(pl)+'</b></div><div class="card">بازدهی<b class="'+(plp>=0?'pos':'neg')+'">'+(isFinite(plp)?plp.toFixed(2)+'٪':'—')+'</b></div>';
+  var rows=state.holdings.map(function(h){var v=val(h),g=isFinite(v)?v-h.cost*h.qty:NaN;
+    return '<div class="box" style="padding:8px"><b>'+esc(h.symbol)+'</b> · '+h.qty+' واحد · خرید '+fmt(h.cost)+
+    '<div class="grid" style="margin-top:6px"><input data-p="'+h.id+'" inputmode="decimal" placeholder="قیمت فعلی" value="'+(prices[h.id]||'')+'"><button class="g" data-del="'+h.id+'">حذف</button></div>'+
+    '<div style="font-size:.8rem">ارزش: '+fmt(v)+' · سود/زیان: <span class="'+(g>=0?'pos':'neg')+'">'+fmt(g)+'</span></div></div>';}).join('')||'<p>هنوز دارایی ثبت نشده است.</p>';
+  document.getElementById('rows').innerHTML=rows;
+  document.querySelectorAll('[data-p]').forEach(function(i){i.onchange=function(){var p=parseFloat(String(i.value).replace(/,/g,''));prices[i.dataset.p]=p>0?p:NaN;setTimeout(render,0);};});
+  document.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){api({action:'holding.remove',id:b.dataset.del}).then(load);};});
+  // risk: concentration (HHI over value weights) and largest weight
+  var w=state.holdings.map(function(h){var v=val(h);return isFinite(v)?v:0;}),W=w.reduce(function(a,b){return a+b},0);
+  if(priced===0||W<=0){document.getElementById('risk').textContent='برای سنجش ریسک، قیمت فعلی حداقل یک دارایی را وارد کنید.';}
+  else{var hhi=w.reduce(function(a,v){var s=v/W;return a+s*s;},0),max=Math.max.apply(null,w)/W*100;
+    var lvl=hhi>0.4?'بالا (تمرکز زیاد)':hhi>0.2?'متوسط':'پایین (پراکندگی مناسب)';
+    document.getElementById('risk').innerHTML='شاخص تمرکز (HHI): <b>'+hhi.toFixed(2)+'</b> · بزرگ‌ترین وزن: <b>'+max.toFixed(1)+'٪</b> · سطح ریسک تمرکز: <b>'+lvl+'</b>';}
+  // comparison sorted by return
+  var cmp=state.holdings.map(function(h){var v=val(h),c=h.cost*h.qty;return{s:h.symbol,r:isFinite(v)?(v-c)/c*100:NaN,w:W>0&&isFinite(v)?v/W*100:NaN};}).filter(function(x){return isFinite(x.r)}).sort(function(a,b){return b.r-a.r});
+  document.getElementById('cmp').innerHTML=cmp.length?'<table><tr><th>نماد</th><th>بازدهی</th><th>وزن در پرتفوی</th></tr>'+cmp.map(function(x){return '<tr><td>'+esc(x.s)+'</td><td class="'+(x.r>=0?'pos':'neg')+'">'+x.r.toFixed(2)+'٪</td><td>'+x.w.toFixed(1)+'٪</td></tr>'}).join('')+'</table>':'<p>با وارد کردن قیمت فعلی، مقایسه نمایش داده می‌شود.</p>';
+}
+function load(){api().then(function(j){state.holdings=j.holdings||[];render();});}
+document.getElementById('add').onclick=function(){
+  api({action:'holding.add',symbol:document.getElementById('sym').value,qty:document.getElementById('qty').value,cost:document.getElementById('cost').value}).then(function(j){
+    document.getElementById('m1').textContent=j.ok?'ثبت شد':(j.message||'خطا');
+    if(j.ok){['sym','qty','cost'].forEach(function(id){document.getElementById(id).value='';});state.holdings=j.holdings||[];render();}
+  });
+};
+load();
+})();
+</script><script src="/js/side-gates.js"></script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>

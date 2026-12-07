@@ -1,0 +1,1 @@
+(function(g){g.HMT_SeoEngine={pageMeta:function(t,d,p){return{title:t,description:d,canonical:'https://hmt12856.pages.dev'+(p||'/'),robots:p&&/owner|admin|members/.test(p)?'noindex,nofollow':'index,follow'}}};})(typeof window!=='undefined'?window:globalThis);

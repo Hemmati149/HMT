@@ -1,0 +1,231 @@
+{
+  "fetched_at": "2026-11-27T11:27:02Z",
+  "schedule": [
+    "08:30 تهران",
+    "12:30 تهران",
+    "16:30 تهران",
+    "21:30 تهران"
+  ],
+  "note": "اگر منبعی در خوراک نبود، قیمت ساخته نشده است. نام منبع روی کارت عمومی نوشته نمی‌شود.",
+  "items": [
+    {
+      "id": "emami",
+      "title": "سکه امامی",
+      "unit": "ریال",
+      "sources": [
+        {
+          "n": "1",
+          "price": "2647350000",
+          "time": "۵ آذر",
+          "feed_key": "sekee"
+        },
+        {
+          "n": "2",
+          "price": "2657500000",
+          "time": "۵ آذر",
+          "feed_key": "retail_sekee"
+        }
+      ]
+    },
+    {
+      "id": "nim",
+      "title": "نیم‌سکه",
+      "unit": "ریال",
+      "sources": [
+        {
+          "n": "1",
+          "price": "1416600000",
+          "time": "۵ آذر",
+          "feed_key": "nim"
+        },
+        {
+          "n": "2",
+          "price": "1420600000",
+          "time": "۵ آذر",
+          "feed_key": "retail_nim"
+        }
+      ]
+    },
+    {
+      "id": "rob",
+      "title": "ربع‌سکه",
+      "unit": "ریال",
+      "sources": [
+        {
+          "n": "1",
+          "price": "776700000",
+          "time": "۵ آذر",
+          "feed_key": "rob"
+        },
+        {
+          "n": "2",
+          "price": "779700000",
+          "time": "۵ آذر",
+          "feed_key": "retail_rob"
+        }
+      ]
+    },
+    {
+      "id": "gerami",
+      "title": "سکه گرمی",
+      "unit": "ریال",
+      "sources": [
+        {
+          "n": "1",
+          "price": "380000000",
+          "time": "۵ آذر",
+          "feed_key": "gerami"
+        },
+        {
+          "n": "2",
+          "price": "382000000",
+          "time": "۵ آذر",
+          "feed_key": "retail_gerami"
+        }
+      ]
+    },
+    {
+      "id": "old",
+      "title": "سکه قدیم",
+      "unit": "ریال",
+      "sources": [],
+      "missing": "خوراک فعلی کلید قابل‌اتکای سکه قدیم نداشت؛ قیمت جایگزین نشد."
+    },
+    {
+      "id": "g18",
+      "title": "طلای ۱۸ عیار (یک گرم)",
+      "unit": "ریال",
+      "sources": [
+        {
+          "n": "1",
+          "price": "257978000",
+          "time": "۵ آذر",
+          "feed_key": "geram18"
+        },
+        {
+          "n": "2",
+          "price": "258821000",
+          "time": "۱۴:۵۶:۱۶",
+          "feed_key": "tgju_gold_irg18"
+        }
+      ]
+    },
+    {
+      "id": "mesghal",
+      "title": "مثقال طلا",
+      "unit": "ریال",
+      "sources": [
+        {
+          "n": "1",
+          "price": "1117460000",
+          "time": "۵ آذر",
+          "feed_key": "mesghal"
+        }
+      ]
+    },
+    {
+      "id": "ons",
+      "title": "اونس طلا",
+      "unit": "دلار",
+      "sources": [
+        {
+          "n": "1",
+          "price": "3674.14",
+          "time": "۱۴:۵۶:۱۹",
+          "feed_key": "ons"
+        }
+      ]
+    },
+    {
+      "id": "bar1g",
+      "title": "شمش یک‌گرم",
+      "unit": "—",
+      "sources": [],
+      "missing": "شمش یک‌گرم جدا از سکه گرمی در این خوراک نبود."
+    },
+    {
+      "id": "ag_oz",
+      "title": "نقره (هر اونس)",
+      "unit": "دلار",
+      "sources": [
+        {
+          "n": "1",
+          "price": "44.27",
+          "time": "۱۴:۵۶:۱۸",
+          "feed_key": "silver"
+        }
+      ]
+    },
+    {
+      "id": "ag_g",
+      "title": "نقره ۹۹۹ (گرم)",
+      "unit": "ریال",
+      "sources": [
+        {
+          "n": "1",
+          "price": "4450100",
+          "time": "۱۴:۴۷:۱۲",
+          "feed_key": "silver_999"
+        }
+      ]
+    },
+    {
+      "id": "omr",
+      "title": "ریال عمان",
+      "unit": "تومان",
+      "sources": [
+        {
+          "n": "1",
+          "price": "7620900",
+          "time": "۵ آذر",
+          "feed_key": "price_omr"
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "title": "لیر ترکیه",
+      "unit": "تومان",
+      "sources": [
+        {
+          "n": "1",
+          "price": "57700",
+          "time": "۵ آذر",
+          "feed_key": "price_try"
+        },
+        {
+          "n": "2",
+          "price": "59000",
+          "time": "۵ آذر",
+          "feed_key": "altinexchange_try_sell"
+        }
+      ]
+    },
+    {
+      "id": "oil",
+      "title": "نفت برنت",
+      "unit": "دلار",
+      "sources": [
+        {
+          "n": "1",
+          "price": "96.6168",
+          "time": "۱۴:۵۵:۳۷",
+          "feed_key": "oil_brent"
+        }
+      ]
+    },
+    {
+      "id": "btc",
+      "title": "بیت‌کوین",
+      "unit": "دلار",
+      "sources": [
+        {
+          "n": "1",
+          "price": "61685.50",
+          "time": "۱۴:۵۵:۱۸",
+          "feed_key": "crypto-bitcoin"
+        }
+      ]
+    }
+  ]
+}

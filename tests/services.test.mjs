@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import { makeDB } from "./d1-sqlite.mjs";
+import { hashPassword } from "../functions/_lib.js";
+import { onRequestPost as login } from "../functions/api/auth/login.js";
+import { onRequestGet as get } from "../functions/api/services.js";
+import { onRequestPost as up } from "../functions/api/owner/services.js";
+const DB = makeDB(), now = new Date().toISOString();
+const ASSETS = { fetch: async () => new Response(JSON.stringify({ items: [{ id: "p1", name: "عمومی", order: 1 }, { id: "o1", name: "فقط مالک", owner_only: true }] })) };
+const env = { DB, ASSETS, HMT_RELAX_OWNER_SECURITY: "1", HMT_PUBLIC_MODE: "0" };
+await DB.prepare("INSERT INTO users (username,role,pass_hash,created_at) VALUES (?,?,?,?)").bind("boss", "owner", await hashPassword("owner-pass-1"), now).run();
+await DB.prepare("INSERT INTO users (username,role,pass_hash,tier_expires_at,created_at) VALUES (?,?,?,?,?)").bind("v", "vip", await hashPassword("vip-pass-123"), null, now).run();
+const R = (p, i = {}) => new Request("https://x.dev" + p, { ...i, headers: { "Content-Type": "application/json", "CF-Connecting-IP": "1.1.1.1", ...(i.headers || {}) } });
+const ses = async (u, p) => { const r = await login({ request: R("/api/auth/login", { method: "POST", body: JSON.stringify({ username: u, password: p }) }), env }); return { c: r.headers.get("Set-Cookie").split(";")[0], csrf: (await r.json()).csrf }; };
+const O = await ses("boss", "owner-pass-1"), V = await ses("v", "vip-pass-123");
+assert.equal((await up({ request: R("/api/owner/services", { method: "POST", headers: { Cookie: V.c, "X-HMT-CSRF": V.csrf }, body: "{}" }), env })).status, 403);
+for (const [id, t] of [["g1", "supporter"], ["g2", "vip"], ["g3", "proplus"]])
+  assert.equal((await up({ request: R("/api/owner/services", { method: "POST", headers: { Cookie: O.c, "X-HMT-CSRF": O.csrf }, body: JSON.stringify({ id, data: { name: "خدمت " + id, min_tier: t, referral_link: "https://e.com/" + id } }) }), env })).status, 200);
+const call = async (c) => (await get({ request: R("/api/services", c ? { headers: { Cookie: c } } : {}), env })).json();
+let g = await call(); assert.deepEqual(g.items.map((x) => x.id), ["p1"]); assert.equal(g.lockedCount, 4); assert(!JSON.stringify(g).includes("e.com"));
+let v = await call(V.c); assert.deepEqual(v.items.map((x) => x.id).sort(), ["g1", "g2", "p1"]); assert.equal(v.lockedCount, 2);
+let o = await call(O.c); assert.equal(o.items.length, 5);
+console.log("PASS services: مهمان فقط عمومی، VIP تا سطح خودش، مالک همه؛ آیتم قفل فقط شمارش (بدون لینک)؛ فقط مالک ویرایش می‌کند");

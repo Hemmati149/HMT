@@ -1,0 +1,72 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تابلوی نمادهای بورس و فرابورس | قیمت، صعود، نزول و ثابت | ناخدای پرتفوی</title>
+<meta name="description" content="تابلوی نمادهای بورس و فرابورس: آخرین قیمت، درصد تغییر و وضعیت صعودی، نزولی یا ثابت، با نمایش منبع و زمان دریافت داده.">
+<link rel="canonical" href="https://hmt12856.pages.dev/market.html">
+<meta property="og:title" content="تابلوی نمادهای بورس و فرابورس"><meta property="og:type" content="website"><meta property="og:url" content="https://hmt12856.pages.dev/market.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"تابلوی نمادهای بورس و فرابورس","url":"https://hmt12856.pages.dev/market.html","isPartOf":{"@type":"WebSite","name":"ناخدای پرتفوی","url":"https://hmt12856.pages.dev/"},"author":{"@type":"Person","name":"پدرام (حاج اسماعیل) همتی"}}</script>
+<style>
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#01100f;color:#e6fff7;padding:14px;line-height:1.7}
+h1{font-size:1.2rem;color:#f2bb3c;margin:4px 0}.box{background:#06201d;border:1px solid #1d5c52;border-radius:14px;padding:12px;margin:10px 0}
+input,select,button{font:inherit;padding:9px;border-radius:8px;border:1px solid #2a6b60;background:#021614;color:#e6fff7;box-sizing:border-box;width:100%;margin:3px 0}
+button{background:linear-gradient(180deg,#fbe08c,#c4881d);color:#2a1a02;font-weight:800;border:0;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:.8rem}.stats div{background:#021614;border-radius:10px;padding:6px}.stats b{display:block;font-size:1.05rem}
+table{width:100%;border-collapse:collapse;font-size:.82rem;display:block;overflow-x:auto}td,th{padding:6px;border-bottom:1px solid #123d37;text-align:right;white-space:nowrap}
+.up{color:#3ee08f}.dn{color:#ff6b6b}.fl{color:#b8c4d9}.status{font-size:.8rem;min-height:1.4em}.stale{color:#f0b429}
+</style><script src="/js/engines/market-engine.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/hmt-theme.css"></head><body>
+<a href="/" style="color:#9dffe9">← بازگشت به سایت</a>
+<h1>تابلوی نمادهای بورس و فرابورس</h1>
+<p style="font-size:.82rem;color:#b8c4d9;margin:0">منبع داده: TSETMC. زمان دریافت و وضعیت تازگی داده زیر نمایش داده می‌شود. این صفحه توصیه‌ی خرید یا فروش نیست.</p>
+<div class="box"><div class="status" id="status">در حال دریافت…</div>
+<div class="stats"><div>کل<b id="nAll">0</b></div><div class="up">صعودی<b id="nUp">0</b></div><div class="dn">نزولی<b id="nDn">0</b></div><div>ثابت<b id="nFl">0</b></div></div>
+<input id="q" type="search" placeholder="جست‌وجوی نماد یا نام شرکت" autocomplete="off">
+<select id="f"><option value="all">همه</option><option value="up">فقط صعودی</option><option value="dn">فقط نزولی</option><option value="fl">فقط ثابت</option></select>
+<button id="reload">تازه‌سازی</button></div>
+<div class="box"><div id="tbl"></div><button id="more" hidden>نمایش بیشتر</button></div>
+<script>
+(function(){
+var KEY='hmt-board-v1',rows=[],shown=100,meta={at:null,stale:false};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function norm(s){return String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c]/g,' ').toLowerCase().trim();}
+function n(x){x=Number(x);return isFinite(x)?x:NaN;}
+function map(r){var last=n(r.pDrCotVal!=null?r.pDrCotVal:r.pClosing),y=n(r.priceYesterday),pc=(isFinite(last)&&isFinite(y)&&y>0)?(last-y)/y*100:NaN;
+  return {sym:r.lVal18AFC||r.lVal18||'',name:r.lVal30||r.lVal18AFC||'',last:last,y:y,pc:pc,vol:n(r.qTotTran5J)};}
+function cls(p){return !isFinite(p)?'fl':p>0.0001?'up':p<-0.0001?'dn':'fl';}
+function paint(){
+  var q=norm(document.getElementById('q').value),f=document.getElementById('f').value;
+  var all=rows.filter(function(r){return r.sym;}),c={up:0,dn:0,fl:0};all.forEach(function(r){c[cls(r.pc)]++;});
+  document.getElementById('nAll').textContent=all.length.toLocaleString('fa-IR');
+  document.getElementById('nUp').textContent=c.up.toLocaleString('fa-IR');document.getElementById('nDn').textContent=c.dn.toLocaleString('fa-IR');document.getElementById('nFl').textContent=c.fl.toLocaleString('fa-IR');
+  var list=all.filter(function(r){return (f==='all'||cls(r.pc)===f)&&(!q||norm(r.sym+' '+r.name).indexOf(q)>=0);});
+  var part=list.slice(0,shown);
+  document.getElementById('tbl').innerHTML=part.length?'<table><tr><th>نماد</th><th>نام</th><th>آخرین قیمت</th><th>تغییر</th><th>حجم</th></tr>'+part.map(function(r){
+    return '<tr><td><b>'+esc(r.sym)+'</b></td><td>'+esc(r.name)+'</td><td>'+(isFinite(r.last)?r.last.toLocaleString('fa-IR'):'—')+'</td><td class="'+cls(r.pc)+'">'+(isFinite(r.pc)?r.pc.toFixed(2)+'٪':'—')+'</td><td>'+(isFinite(r.vol)?r.vol.toLocaleString('fa-IR'):'—')+'</td></tr>';}).join('')+'</table>':'<p>نمادی برای نمایش نیست.</p>';
+  document.getElementById('more').hidden=list.length<=shown;
+}
+function setStatus(){
+  var el=document.getElementById('status');
+  if(!meta.at){el.className='status stale';el.textContent='داده‌ای در دسترس نیست. منبع TSETMC پاسخ نداد و داده‌ی ذخیره‌شده‌ای وجود ندارد.';return;}
+  var t=new Date(meta.at).toLocaleString('fa-IR');
+  el.className='status'+(meta.stale?' stale':'');
+  el.textContent=(meta.stale?'هشدار: آخرین داده‌ی معتبر نمایش داده می‌شود (منبع اکنون پاسخ نمی‌دهد). ':'داده‌ی تازه. ')+'منبع: TSETMC · زمان دریافت: '+t;
+}
+function load(){
+  document.getElementById('status').textContent='در حال دریافت…';
+  fetch('/api/market/tsetmc?op=watch',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(j){
+    if(!j||!j.ok||!Array.isArray(j.rows)||!j.rows.length)throw new Error('empty');
+    rows=j.rows.map(map);meta={at:Date.now(),stale:false};
+    try{localStorage.setItem(KEY,JSON.stringify({at:meta.at,rows:rows}));}catch(e){}
+    setStatus();paint();
+  }).catch(function(){
+    try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&Array.isArray(c.rows)&&c.rows.length){rows=c.rows;meta={at:c.at,stale:true};}}catch(e){}
+    setStatus();paint();
+  });
+}
+document.getElementById('q').addEventListener('input',function(){shown=100;paint();});
+document.getElementById('f').addEventListener('change',function(){shown=100;paint();});
+document.getElementById('more').onclick=function(){shown+=200;paint();};
+document.getElementById('reload').onclick=load;
+load();
+})();
+</script><script src="/js/side-gates.js"></script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>

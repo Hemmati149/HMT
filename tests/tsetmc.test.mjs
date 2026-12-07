@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { onRequestGet as t } from "../functions/api/market/tsetmc.js";
+const call = (qs) => t({ request: new Request("https://x.dev/api/market/tsetmc?" + qs) });
+assert.equal((await call("op=nope")).status, 400);
+assert.equal((await call("op=search&q=<script>")).status, 400);
+assert.equal((await call("op=quote&code=12ab")).status, 400);
+globalThis.fetch = async () => { throw new Error("blocked"); };
+const r = await call("op=search&q=فولاد"); assert.equal(r.status, 502); assert.equal((await r.json()).error, "tsetmc-unavailable");
+globalThis.fetch = async (u) => new Response(JSON.stringify({ instrumentSearch: [{ lVal30: "فولاد" }] }));
+const ok = await (await call("op=search&q=فولاد")).json(); assert(ok.ok && ok.rows.length === 1);
+console.log("PASS tsetmc: اعتبارسنجی ورودی، شکست صادقانه 502، پاسخ موفق");

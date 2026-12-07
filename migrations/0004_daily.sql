@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS daily_items (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL CHECK(kind IN ('ayah','hikmat','quote','poem')), data TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL DEFAULT 0, pin_date TEXT, version INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL, updated_by TEXT);
+CREATE INDEX IF NOT EXISTS idx_daily_kind ON daily_items(kind,active);
+CREATE TABLE IF NOT EXISTS daily_history (id INTEGER PRIMARY KEY AUTOINCREMENT, item_id INTEGER NOT NULL, version INTEGER NOT NULL, data TEXT NOT NULL, active INTEGER NOT NULL, at TEXT NOT NULL, by TEXT, reason TEXT);

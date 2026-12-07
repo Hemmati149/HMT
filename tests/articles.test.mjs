@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import { makeDB } from "./d1-sqlite.mjs";
+import { hashPassword } from "../functions/_lib.js";
+import { onRequestPost as login } from "../functions/api/auth/login.js";
+import { onRequestGet as pub } from "../functions/api/articles.js";
+import { onRequestGet as oget, onRequestPost as opost } from "../functions/api/owner/articles.js";
+const DB = makeDB(), env = { DB, HMT_RELAX_OWNER_SECURITY: "1" }, now = new Date().toISOString();
+await DB.prepare("INSERT INTO users (username,role,pass_hash,created_at) VALUES (?,?,?,?)").bind("boss", "owner", await hashPassword("owner-pass-123"), now).run();
+const R = (p, i = {}, S) => new Request("https://x.dev" + p, { ...i, headers: { "Content-Type": "application/json", "CF-Connecting-IP": "6.6.6.6", ...(S ? { Cookie: S.c, "X-HMT-CSRF": S.csrf } : {}) } });
+const lg = await login({ request: R("/api/auth/login", { method: "POST", body: JSON.stringify({ username: "boss", password: "owner-pass-123" }) }), env }); const S = { c: lg.headers.get("Set-Cookie").split(";")[0], csrf: (await lg.json()).csrf };
+const P = (b, s = S) => opost({ request: R("/api/owner/articles", { method: "POST", body: JSON.stringify(b) }, s), env });
+assert.equal((await (await pub({ request: R("/api/articles"), env })).json()).items.length, 0);
+assert.equal((await P({ kind: "article", title: "", body: "x" })).status, 400);
+assert.equal((await P({ kind: "article", title: "مقاله‌ی اول", tag: "تحلیل", body: "متن مقاله" })).status, 201);
+const lid = (await (await P({ kind: "legacy", title: "کنفرانس علمی", tag: "پارلا", body: "گزارش" })).json()).id;
+const hid = (await (await P({ kind: "article", title: "پنهان", body: "x", active: false })).json()).id;
+let a = await (await pub({ request: R("/api/articles?kind=article"), env })).json(); assert.deepEqual(a.items.map((x) => x.title), ["مقاله‌ی اول"]);
+let l = await (await pub({ request: R("/api/articles?kind=legacy"), env })).json(); assert.equal(l.items.length, 1); assert.equal(l.items[0].tag, "پارلا");
+assert(!JSON.stringify(a).includes("updated_by")); assert.equal((await P({ id: lid, kind: "legacy", title: "ویرایش", body: "گزارش ۲", tag: "فرهان" })).status, 200);
+l = await (await pub({ request: R("/api/articles?kind=legacy"), env })).json(); assert.equal(l.items[0].title, "ویرایش");
+assert.equal((await P({ id: 999, kind: "article", title: "x", body: "y" })).status, 404); assert.equal((await P({ kind: "article", title: "t", body: "x".repeat(30000) })).status, 201);
+assert((await (await oget({ request: R("/api/owner/articles?kind=article", {}, S), env })).json()).items.every((x) => x.body.length <= 20000));
+assert.equal((await opost({ request: new Request("https://x.dev/api/owner/articles", { method: "POST", headers: { "Content-Type": "application/json", Cookie: S.c }, body: JSON.stringify({ kind: "article", title: "t", body: "b" }) }), env })).status, 403); // CSRF
+assert.equal((await oget({ request: R("/api/owner/articles"), env })).status, 401);
+assert.equal((await P({ action: "delete", id: hid })).status, 200);
+console.log("PASS articles: مقالات و محتوای میراث، تفکیک نوع، فقط فعال‌ها برای عموم، CRUD مالک با CSRF، سقف طول");

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تابلوی ۱۵ نرخ | ناخدای پرتفوی</title>
+<meta name="description" content="طلا، سکه، نقره، ریال عمان، لیر ترکیه، نفت و بیت‌کوین با منبع ۱ و منبع ۲، بدون نام منبع روی کارت.">
+<link rel="canonical" href="https://hmt12856.pages.dev/prices.html">
+<style>
+:root{--bg:#030b12;--gold:#f0b429;--cyan:#00d4ff;--text:#e8f4ff;--dim:#8aa0b8}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,sans-serif;background:#030b12;color:var(--text);line-height:1.6;max-height:125vh;overflow:auto;padding:12px 12px 140px}
+@media(min-width:980px){body{padding-inline:150px}}
+h1{color:var(--gold);font-size:1.15rem;margin:8px 0}
+.card{background:#07131c;border:1px solid rgba(0,212,255,.25);border-radius:14px;padding:10px 12px;margin:8px 0}
+.card b{color:#fff}.row{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}
+.sub{color:var(--dim);font-size:.78rem}
+.miss{color:#f0b429}
+a{color:var(--cyan)}
+button{font:inherit;background:#10202c;color:var(--text);border:1px solid rgba(0,212,255,.3);border-radius:10px;padding:8px 10px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/hmt-theme.css"></head>
+<body>
+<p><a href="/dashboard.html">داشبورد</a></p>
+<h1>تابلوی ۱۵ نرخ</h1>
+<p class="sub" id="meta"></p>
+<p class="sub">روی کارت فقط «منبع ۱» و «منبع ۲» نوشته می‌شود. نام شبکه داده در جدول منابع تنظیمات است. واکشی پیشنهادی چون مرجع طلافروشی لحظه‌ای نیست: ۰۸:۳۰، ۱۲:۳۰، ۱۶:۳۰ و ۲۱:۳۰ به وقت تهران.</p>
+<div id="list"></div>
+<p class="sub">آموزشی است، نه توصیه خرید یا فروش.</p>
+<button type="button" id="why">چرا VIP؟</button>
+<div id="whybox" class="sub" hidden></div>
+<script src="/js/side-gates.js"></script>
+<script>
+function fmt(n){var x=Number(String(n).replace(/,/g,""));return isFinite(x)?x.toLocaleString("fa-IR"):"—";}
+fetch("/data/rates-15.json").then(function(r){return r.json()}).then(function(d){
+  document.getElementById("meta").textContent="زمان دریافت این بسته: "+(d.fetched_at||"—")+" · اگر ساعت روی ردیف نباشد، آخرین ثبت منبع همان تاریخ است، نه پایش لحظه‌ای.";
+  var extra=[]; try{extra=JSON.parse(localStorage.getItem("hmt-multi-prices")||"[]")}catch(e){}
+  var html=(d.items||[]).map(function(it){
+    var rows=(it.sources||[]).map(function(s){
+      return '<div class="row"><span>منبع '+s.n+'</span><span>'+fmt(s.price)+' '+it.unit+'</span></div><div class="sub">— '+ (s.time||"زمان نامشخص") +'</div>';
+    }).join("");
+    if(!rows) rows='<div class="miss">'+(it.missing||"برای این مورد در خوراک فعلی قیمت قابل‌اتکا نبود.")+'</div>';
+    return '<article class="card"><b>'+it.title+'</b>'+rows+'</article>';
+  }).join("");
+  if(extra.length){
+    html+='<h2 style="color:#00d4ff;font-size:1rem">موارد اضافه‌شده در این مرورگر</h2>';
+    html+=extra.map(function(it){
+      var rows=(it.rows||[]).map(function(s){return '<div class="row"><span>منبع '+s.n+'</span><span>'+fmt(s.price)+'</span></div><div class="sub">— '+(s.time||"")+'</div>';}).join("");
+      return '<article class="card"><b>'+it.name+'</b>'+rows+'</article>';
+    }).join("");
+  }
+  document.getElementById("list").innerHTML=html;
+});
+document.getElementById("why").onclick=function(){
+  var b=document.getElementById("whybox"); b.hidden=false;
+  b.textContent="در VIP توضیح زمان‌بندی چهار پایش (صبح، ظهر، عصر، شب) و تفاوت قیمت تاریخ‌دار با قیمت ساعت‌دار آمده است. ابزار عملیاتی آزمون عضو، بدون سرور داخل این فایل نیست.";
+};
+</script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>

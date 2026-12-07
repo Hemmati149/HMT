@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نگارش: دانشنامه و مقالات | ناخدای پرتفوی | پدرام همتی</title><meta name="description" content="دروازه‌ی نگارش: دانشنامه‌ی ۳۸ فصلی بازار سرمایه و مقالات پدرام همتی.">
+<link rel="canonical" href="https://hmt12856.pages.dev/gates/writing.html"><meta name="theme-color" content="#030a14">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,Tahoma,sans-serif;background:radial-gradient(ellipse at 20% -10%,#0d2a40,#030a14 60%);color:#e8f4ff;line-height:1.9;padding:0 12px 120px;min-height:100vh}@media(min-width:900px){body{padding:0 190px 40px}}
+main{max-width:760px;margin:0 auto}h1{color:#f5b942;font-size:1.25rem;margin:14px 0 4px}.sub{color:#8aa0b8;font-size:.76rem}a{color:#00e5ff}
+.tabs{display:flex;gap:8px;margin:12px 0}.tab{flex:1;padding:11px;border-radius:12px;border:1px solid rgba(0,229,255,.25);background:#0b1727;color:#e8f4ff;font:800 .84rem system-ui,Tahoma;cursor:pointer}.tab.on{border-color:#f5b942;background:linear-gradient(160deg,rgba(245,185,66,.18),#0b1727)}
+input{width:100%;font:inherit;font-size:.86rem;padding:11px;border-radius:12px;border:1px solid rgba(0,229,255,.25);background:#061018;color:#e8f4ff;margin:6px 0 10px}
+.card{background:#0b1727;border:1px solid rgba(0,229,255,.22);border-radius:14px;margin:8px 0;overflow:hidden}.card>button{width:100%;text-align:right;background:none;border:0;color:inherit;font:700 .9rem system-ui,Tahoma;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.n{min-width:30px;height:30px;border-radius:9px;background:rgba(245,185,66,.15);color:#f5b942;display:grid;place-items:center;font-size:.78rem}.bd{display:none;padding:0 14px 14px;font-size:.86rem;color:#cfe;white-space:pre-wrap}.card.open .bd{display:block}.tg{font-size:.66rem;color:#00e5ff;border:1px solid rgba(0,229,255,.3);border-radius:999px;padding:1px 8px}
+.draft{background:rgba(240,180,41,.1);border:1px dashed rgba(240,180,41,.5);border-radius:12px;padding:10px;font-size:.74rem;color:#f0b429;margin:8px 0}.empty{padding:22px;text-align:center;color:#8aa0b8;background:#0b1727;border:1px dashed rgba(0,229,255,.25);border-radius:14px;font-size:.85rem}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/hmt-theme.css"></head><body>
+<main><nav style="margin-top:10px"><a href="/dashboard.html">← داشبورد</a></nav><h1>نگارش</h1><div class="sub">دانشنامه‌ی ۳۸ فصلی بازار سرمایه و مقالات پدرام همتی. آموزشی است، نه توصیه‌ی مالی.</div>
+<div class="tabs" role="tablist"><button class="tab on" data-t="book" role="tab">دانشنامه</button><button class="tab" data-t="art" role="tab">مقالات</button></div>
+<section id="book"><div class="draft" id="dr" hidden></div><input id="q" type="search" placeholder="جست‌وجو در فصل‌ها (عنوان و متن)…" aria-label="جست‌وجو"><div id="bl"></div></section>
+<section id="art" hidden><div id="al"></div></section></main>
+<script>(function(){var $=function(i){return document.getElementById(i)},ch=[];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function nz(s){return String(s||"").replace(/[يى]/g,"ی").replace(/[كک]/g,"ک").replace(/\u200c/g," ").toLowerCase()}
+function list(box,items,empty){box.textContent="";if(!items.length){box.appendChild(el("div","empty",empty));return}
+ items.forEach(function(it,i){var c=el("div","card"),b=el("button");b.type="button";b.appendChild(el("span","n",String(it.n||i+1)));b.appendChild(el("span",null,it.title));if(it.tag)b.appendChild(el("span","tg",it.tag));
+  var d=el("div","bd",it.body);b.onclick=function(){c.classList.toggle("open")};c.appendChild(b);c.appendChild(d);box.appendChild(c)})}
+function draw(){var q=nz($("q").value);list($("bl"),ch.filter(function(c){return !q||nz(c.title+" "+c.body).indexOf(q)>-1}),"فصلی پیدا نشد.")}
+fetch("/book-content.json").then(function(r){return r.json()}).then(function(d){ch=(d.chapters||[]).map(function(c,i){return {n:c.id||i+1,title:c.title,body:c.body||c.text||""}});
+ if(/draft|review/i.test(d.status||"")){$("dr").hidden=false;$("dr").textContent="پیش‌نویس آموزشی؛ در انتظار بازبینی نهایی مالک. "+(d.authorshipNote||"")}draw()}).catch(function(){$("bl").appendChild(el("div","empty","متن دانشنامه در دسترس نیست."))});
+$("q").addEventListener("input",draw);
+fetch("/api/articles?kind=article").then(function(r){return r.json()}).then(function(j){list($("al"),(j.items||[]).map(function(x){return {title:x.title,tag:x.tag,body:x.body}}),"هنوز مقاله‌ای منتشر نشده است. مقالات از بخش تنظیمات توسط مالک اضافه می‌شوند.")}).catch(function(){$("al").appendChild(el("div","empty","مقالات در دسترس نیست."))});
+document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(!b)return;document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===b)});$("book").hidden=b.dataset.t!=="book";$("art").hidden=b.dataset.t!=="art";if(b.dataset.t==="art")location.hash="art";else history.replaceState(null,"",location.pathname)});
+if(location.hash==="#art")document.querySelector('.tab[data-t="art"]').click();})();</script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>

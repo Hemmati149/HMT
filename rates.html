@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نرخ مرجع طلا، سکه، نقره، اسکناس، نفت و بیت‌کوین | ناخدای پرتفوی</title>
+<meta name="description" content="پانزده نرخ مرجع با دو ردیف منبع و زمان. نام منبع روی کارت نیست. اگر پایش زنده پاسخ ندهد عدد ساخته نمی‌شود.">
+<link rel="canonical" href="https://hmt12856.pages.dev/rates.html">
+<style>
+:root{--bg:#030b12;--gold:#f0b429;--cyan:#00d4ff;--text:#e8f4ff;--dim:#8aa0b8}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;padding:10px 10px 108px}
+h1{color:var(--gold);font-size:1.15rem;margin:8px 0}
+button,input,select{font:inherit}
+.seo{overflow:hidden;white-space:nowrap;border:1px solid rgba(0,212,255,.3);border-radius:10px;padding:6px 0;color:var(--cyan);font-size:.78rem}
+.seo span{display:inline-block;padding-left:100%;animation:mar 28s linear infinite}
+@keyframes mar{to{transform:translateX(100%)}}
+.row{display:flex;gap:8px;margin:8px 0}
+.row button{flex:1;border:0;border-radius:12px;padding:10px;background:#102028;color:var(--text);border:1px solid rgba(0,212,255,.25)}
+.hid.on{background:linear-gradient(180deg,#fbe08c,#c4881d);color:#1a1200;font-weight:800}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:#071018;border:1px solid rgba(0,212,255,.2);border-radius:12px;padding:8px}
+.card b{display:block;color:var(--gold)}
+.detail{grid-column:1/-1;background:#0c1822;border-radius:12px;padding:10px;border:1px solid rgba(240,180,41,.35)}
+.cap{color:var(--dim);font-size:.78rem}
+input,select{width:100%;margin:4px 0;padding:8px;border-radius:8px;border:1px solid rgba(0,212,255,.25);background:#061018;color:var(--text)}
+a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<a href="/dashboard.html">داشبورد</a>
+<h1>نرخ‌های مرجع</h1>
+<div class="seo"><span>طلای ۱۸ عیار، مثقال، اونس طلا، سکه امامی، نیم‌سکه، ربع‌سکه، سکه قدیم، شمش گرمی، نقره اونس، نقره گرم، ریال عمان، لیر ترکیه، نفت، بیت‌کوین، گرم خرید — ناخدای پرتفوی، آموزشی نه سیگنال</span></div>
+<div class="row">
+<button type="button" class="hid" id="hid">نمایش / پنهان نرخ‌ها</button>
+<button type="button" id="why">؟ پایش</button>
+</div>
+<p class="cap" id="whyBox" hidden>پایش در چهار پنجره تهران تلاش می‌شود: ۰۹:۳۰، ۱۲:۳۰، ۱۶:۳۰، ۲۱:۳۰. فرمول نمایش این است: اگر پاسخ منبع آمد، همان عدد و زمان ثبت می‌شود؛ اگر نیامد سلول خالی می‌ماند. کندل و روش خواندن عدد در <a href="/gates/learn-candle.html">آموزش کندل</a> است، نه در کارت قیمت.</p>
+<div id="board" hidden></div>
+<div class="card" id="set">
+<b>افزودن نماد چندقیمتی در همین مرورگر</b>
+<p class="cap">نام منبع روی کارت عمومی نوشته نمی‌شود. این فهرست محلی است و قیمت زنده نمی‌سازد.</p>
+<input id="sym" placeholder="نام نماد">
+<select id="n"><option value="2">دو قیمت</option><option value="3">سه قیمت</option></select>
+<button type="button" id="add">افزودن</button>
+<div id="extra"></div>
+</div>
+<p class="cap">آموزشی است، نه توصیه مالی. <a href="/sources.html">جدول نام منابع</a></p>
+<script src="/js/side-gates.js"></script>
+<script>
+var ITEMS=["سکه امامی","گرم طلای ۱۸","مثقال","اونس طلا","شمش گرمی","نقره اونس","نقره گرم","ربع سکه","نیم سکه","سکه قدیم","گرم خرید","ریال عمان","لیر ترکیه","نفت","بیت‌کوین"];
+var open=null, show=false;
+var board=document.getElementById("board");
+function src1(name){
+  try{var all=JSON.parse(localStorage.getItem("hmt-src1")||"{}"); var row=all[name]; if(!row) return "منبع ۱ : — — زمان ثبت نشده"; return "منبع ۱ : "+row.price+" — "+row.time;}catch(e){return "منبع ۱ : —";}
+}
+function draw(){
+  if(!show){board.hidden=true;board.innerHTML="";return;}
+  board.hidden=false;
+  var html="";
+  ITEMS.forEach(function(name,i){
+    html+='<button type="button" class="card" data-i="'+i+'"><b>'+name+'</b><span class="cap">لمس برای جزئیات</span></button>';
+    if(open===i){
+      html+='<div class="detail"><div>'+src1(name)+'</div><div>منبع ۲ : دریافت نشد / پایش لحظه‌ای</div><p class="cap">عدد لحظه‌ای ساخته نشد چون منبع دوم از این صفحه پاسخ نداد.</p></div>';
+    }
+  });
+  board.innerHTML=html;
+  board.querySelectorAll("[data-i]").forEach(function(b){
+    b.onclick=function(){var i=+b.getAttribute("data-i"); open=open===i?null:i; draw();};
+  });
+}
+document.getElementById("hid").onclick=function(){show=!show; this.classList.toggle("on",show); if(!show) open=null; draw();};
+document.getElementById("why").onclick=function(){var w=document.getElementById("whyBox"); if(w.hidden) w.hidden=false; else w.hidden=true;};
+function extras(){try{return JSON.parse(localStorage.getItem("hmt-multi")||"[]");}catch(e){return[];}}
+function paintExtra(){
+  document.getElementById("extra").innerHTML=extras().map(function(x){return "<div class='cap'>"+x.name+" · "+x.n+" قیمت · هر سطر: شماره منبع — قیمت — زمان (هنوز خالی)</div>";}).join("")||"<div class='cap'>مورد اضافه‌ای نیست.</div>";
+}
+document.getElementById("add").onclick=function(){
+  var name=document.getElementById("sym").value.trim(); if(!name) return;
+  var list=extras(); list.push({name:name,n:document.getElementById("n").value});
+  localStorage.setItem("hmt-multi", JSON.stringify(list));
+  document.getElementById("sym").value=""; paintExtra();
+};
+paintExtra();
+</script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>

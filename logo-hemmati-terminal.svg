@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="26" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="3.5"/>
+  <circle cx="60" cy="54" r="26" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M28 74 L47 52 L63 63 L91 31" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="91" cy="31" r="5" fill="#fbbf24"/>
+  <text x="60" y="99" text-anchor="middle" fill="#f8fafc" font-family="Tahoma, sans-serif" font-size="13" font-weight="bold" letter-spacing="1">HEMMATI</text>
+</svg>

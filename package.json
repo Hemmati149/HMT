@@ -1,0 +1,12 @@
+{
+  "type": "module",
+  "scripts": {
+    "test": "for t in auth membership requests services daily mfa security vipdesk calcs gate public articles tsetmc crypto monitor status; do node --no-warnings tests/$t.test.mjs || exit 1; done",
+    "check": "node tools/check.mjs",
+    "deploy": "node tools/deploy-cloudflare.mjs",
+    "dev": "npx wrangler pages dev .",
+    "test:all": "npm test && npm run check"
+  },
+  "name": "hmt12856-cloudflare-pages",
+  "private": true
+}

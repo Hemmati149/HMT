@@ -1,0 +1,3 @@
+# نمونه بدون مقدار محرمانه. مقدار واقعی را فقط با `wrangler pages secret put` یا داشبورد Cloudflare بگذارید.
+HMT_OWNER_USER=
+HMT_OWNER_PASS_HASH=   # خروجی: node tools/hash-password.mjs

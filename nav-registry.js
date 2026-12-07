@@ -1,0 +1,22 @@
+window.HMT_REGISTRY = [
+  { id:"tool-command-center", name:"عرشه فرماندهی ۸ دروازه", gate:"مرکز فرماندهی", path:"/gates/nakhoda.html", access:"public", kw:"عرشه فرماندهی سکان هشت دروازه" },
+  { id:"gate-nakhoda", name:"دروازه ناخدا", gate:"ناخدا", path:"/gates/nakhoda.html", access:"public", kw:"ناخدا سکان رادار فرمان" },
+  { id:"gate-vip", name:"دروازه VIP", gate:"VIP", path:"/vip.html", access:"public", kw:"vip میز ویژه ابزار ریسک حباب سکه" },
+  { id:"gate-markets", name:"دروازه بازارها", gate:"بازارها", path:"/gates/markets.html", access:"public", kw:"بورس فرابورس نماد" },
+  { id:"gate-protocol", name:"پروتکل HMT12856", gate:"پروتکل", path:"/gates/protocol.html", access:"public", kw:"پروتکل وزن سرمایه" },
+  { id:"gate-encyc", name:"نگارش: دانشنامه ۳۸ فصل و مقالات", gate:"نگارش", path:"/gates/writing.html", access:"public", kw:"دانشنامه فصل مقاله مقالات نگارش" },
+  { id:"gate-network", name:"ارتباط و پایگاه‌ها", gate:"ارتباط", path:"/gates/network.html", access:"public", kw:"لینک شبکه" },
+  { id:"gate-legacy", name:"میراث پارلا و فرهان", gate:"میراث", path:"/gates/legacy.html", access:"public", kw:"میراث پارلا فرهان" },
+  { id:"gate-calc", name:"مرکز محاسبه‌گر", gate:"محاسبه", path:"/gates/calc.html", access:"public", kw:"محاسبه مرکب درصد میانگین" },
+  { id:"tool-dash", name:"داشبورد فرماندهی", gate:"داشبورد", path:"/dashboard.html", access:"public", kw:"داشبورد جست‌وجو" },
+  { id:"tool-decision", name:"اتاق تصمیم‌گیری", gate:"ابزارها", path:"/decision.html", access:"public", kw:"پرتفوی سود زیان ریسک" },
+  { id:"tool-watch", name:"دیده‌بان فرصت‌ها", gate:"ابزارها", path:"/watch.html", access:"public", kw:"هشدار دیده‌بان" },
+  { id:"tool-board", name:"تابلوی نماد", gate:"بازارها", path:"/market.html", access:"public", kw:"تابلو tsetmc" },
+  { id:"tool-support", name:"حمایت از پروژه", gate:"حمایت", path:"/support.html", access:"public", kw:"حمایت قلب" },
+    { id:"view-legacy-main", name:"میراث صفحه اصلی", gate:"میراث", path:"/gates/legacy.html", access:"public", kw:"میراث legacy" },
+  { id:"gate-radar-page", name:"رادار و پایش بازار", gate:"رادار", path:"/gates/radar.html", access:"public", kw:"رادار جدا از داشبورد" },
+  { id:"tool-rates15", name:"پانزده نرخ مرجع", gate:"نرخ‌ها", path:"/prices.html", access:"public", kw:"طلا سکه نقره نفت بیت‌کوین عمان لیر" },
+  { id:"tool-sources", name:"جدول منابع", gate:"تنظیمات", path:"/sources.html", access:"public", kw:"منابع تشکر" },
+  { id:"gate-rates", name:"نرخ‌ها", gate:"نرخ‌ها", path:"/prices.html", access:"public", kw:"نرخ دلار طلا" },
+  { id:"tool-clock", name:"ساعت تهران و استانبول", gate:"داشبورد", path:"/dashboard.html#tools", access:"public", kw:"ساعت" }
+];

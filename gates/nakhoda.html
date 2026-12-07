@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>درگاه ناخدا | رادار، سکان و میز فرمان | ناخدای پرتفوی</title>
+<meta name="description" content="مرکز فرمان ناخدا: ورود به رادار، سکان، ساعت تهران و استانبول و وضعیت موتورها.">
+<link rel="canonical" href="https://hmt12856.pages.dev/gates/nakhoda.html">
+<meta name="robots" content="index,follow">
+<style>
+:root{--bg:#030b12;--gold:#f0b429;--cyan:#00d4ff;--text:#e8f4ff;--dim:#8aa0b8;--line:rgba(0,212,255,.22)}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Vazirmatn,sans-serif;background:radial-gradient(ellipse at 20% -10%,#0c2430,var(--bg) 50%);color:var(--text);line-height:1.75;padding:16px 16px 120px}
+@media(min-width:980px){body{padding-inline:160px}}
+a{color:var(--cyan)}h1{color:var(--gold);font-size:1.35rem;margin:8px 0}h2{color:var(--cyan);font-size:1rem}
+.box{background:rgba(6,16,26,.92);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+input,button,select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#061018;color:var(--text);width:100%;margin:4px 0}
+button{background:linear-gradient(180deg,#fbe08c,#c4881d);color:#1a1200;font-weight:800;border:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vipbtn{display:inline-block;margin-top:8px;padding:8px 12px;border-radius:12px;background:linear-gradient(180deg,#3a2a10,#1a1206);color:#f0b429;border:1px solid #f0b429;font-weight:800;cursor:pointer}
+#why{display:none;margin-top:8px;padding:10px;border-radius:12px;background:#071018;border:1px dashed var(--line);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right}
+.nav a{margin-left:8px;font-size:.8rem}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/hmt-theme.css"></head>
+<body>
+<div class="nav"><a href="/">خانه</a><a href="/dashboard.html">داشبورد</a><a href="/gates/nakhoda.html">مرکز فرمان</a></div>
+<h1>درگاه ناخدا</h1>
+<p style="color:var(--dim)">این درگاه مخصوص رادار، سکان و میز فرمان است. از داشبورد جدا است.</p>
+
+<div class="box"><h2>میز فرمان</h2>
+<div class="grid">
+<a href="/radar.html#view-radar">رادار بازار</a>
+<a href="/gates/nakhoda.html">سکان و مرکز فرمان</a>
+<a href="/dashboard.html#tools">ساعت تهران و استانبول</a>
+<a href="/decision.html">اتاق تصمیم</a>
+</div>
+<p>چرخش سکان در صفحه اصلی انیمیشن ورود است. موتورهای داده از همان بارگذاری صفحه اصلی تلاش می‌کنند؛ چرخش سکان شروع دریافت را عقب نمی‌اندازد.</p>
+</div>
+<div class="box"><h2>سلامت سرویس</h2>
+<ul>
+<li>تابلوی نماد: وابسته به TSETMC. اگر منبع قطع باشد، قیمت زنده اعلام نمی‌شود.</li>
+<li>اتاق تصمیم و دیده‌بان: بدون قیمت جعلی کار می‌کنند و ورودی شما را محاسبه یا مقایسه می‌کنند.</li>
+</ul></div>
+<button class="vipbtn" type="button" id="whyBtn">چرا VIP؟</button>
+<div id="why"></div>
+<script src="/js/side-gates.js"></script>
+<script>
+document.getElementById("whyBtn").onclick=function(){
+  var box=document.getElementById("why");
+  var q="اگر عضو VIP باشم یا از سایت حمایت کنم، علاوه بر این بخش چه می‌گیرم؟";
+  var a="در VIP همین درگاه، رصد تخصصی، هشدار شخصی دیده‌بان و گزارش اتاق تصمیم به نشست شما وصل می‌شود. قیمت ساختگی نمایش داده نمی‌شود.";
+  box.style.display="block";
+  box.innerHTML="<b>خدمات</b><div>"+q+"</div><div id='ty'></div>";
+  var i=0,el=document.getElementById("ty");
+  (function step(){ if(i<=a.length){ el.textContent=a.slice(0,i); i++; setTimeout(step,28); } })();
+};
+</script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>

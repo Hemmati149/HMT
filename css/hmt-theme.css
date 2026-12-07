@@ -1,0 +1,22 @@
+/* تم یکپارچه ناخدای پرتفوی: همان زبان بصری سکان (زمینه‌ی سبز-فیروزه‌ای تیره، طلای برنزی، شیشه‌ی ملایم). فقط ظاهر؛ منطق دست نمی‌خورد. */
+:root{--bg:#030b0c;--card:rgba(11,29,32,.78);--line:rgba(217,167,58,.28);--cyan:#19d3c5;--gold:#f0b94a;--gold2:#c9921a;--text:#eaf6f3;--dim:#8fa9a6}
+html,body{background:radial-gradient(ellipse at 18% -8%,#0c3a3a 0%,#041516 42%,#020708 100%) fixed!important;color:var(--text)}
+body,button,input,select,textarea{font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif!important}
+h1{color:var(--gold)!important;letter-spacing:.01em}h2{color:var(--cyan)!important}
+.card,.panel,.box,.mod-box,.hd-card,.dc{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(8px)}
+.dash-hero{position:relative;padding:20px 16px 16px!important;border-radius:24px!important;background:linear-gradient(155deg,rgba(25,211,197,.13),rgba(240,185,74,.09) 58%,rgba(0,0,0,.25))!important;border:1px solid rgba(240,185,74,.4)!important;box-shadow:0 20px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+.dash-hero::before{content:"HMT\A 12856";white-space:pre;position:absolute;left:14px;top:14px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;text-align:center;font:900 .6rem/1.2 Vazirmatn,sans-serif;color:var(--gold);border:2px solid #d9a73a;background:radial-gradient(circle at 40% 35%,#13343a,#050f12);box-shadow:0 0 20px rgba(240,185,74,.35),inset 0 0 12px rgba(0,0,0,.6)}
+.dash-hero h1{padding-left:70px}
+.dash-grid{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:10px!important}@media(min-width:760px){.dash-grid{grid-template-columns:repeat(4,1fr)!important}}
+.dash-tile{display:flex!important;flex-direction:column;gap:2px;padding:14px 12px!important;border-radius:18px!important;text-decoration:none;color:var(--text)!important;background:linear-gradient(165deg,rgba(18,54,56,.85),rgba(6,20,22,.9))!important;border:1px solid var(--line)!important;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.dash-tile i{font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;background:radial-gradient(circle at 35% 30%,rgba(240,185,74,.28),rgba(240,185,74,.06));border:1px solid rgba(240,185,74,.45);margin-bottom:6px}
+.dash-tile b{font-size:.9rem;color:#fff}.dash-tile span{font-size:.7rem;color:var(--dim)}
+.dash-tile:hover,.dash-tile:focus-visible{transform:translateY(-3px);border-color:var(--gold)!important;box-shadow:0 16px 30px rgba(0,0,0,.5),0 0 0 1px rgba(240,185,74,.35)}
+.dash-section h2,.dash-section>b{display:flex;align-items:center;gap:8px;color:var(--gold)!important}.dash-section h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.dash-links a{display:inline-block;margin:4px 3px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(12,34,36,.7);color:var(--text);text-decoration:none;font-size:.78rem}.dash-links a:hover{border-color:var(--gold);color:var(--gold)}
+.chip,.dash-pill{border-color:var(--line)!important;background:rgba(10,30,32,.8)!important}
+.price,.tk{background:rgba(8,24,26,.85)!important;border:1px solid rgba(25,211,197,.22)!important;border-radius:14px!important}
+.hmt-dock .in{border-color:rgba(240,185,74,.5)!important}
+#hmt-timebar{background:linear-gradient(90deg,#031112,#0a2a2c,#031112)!important;border-bottom-color:rgba(240,185,74,.45)!important}
+a{text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.dash-tile{transition:none}}

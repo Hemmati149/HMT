@@ -1,0 +1,56 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دیده‌بان فرصت‌ها و هشدارهای بازار · ناخدای پرتفوی</title><meta name="description" content="تعیین قیمت هدف و هشدار برای نمادهای منتخب، با تاریخچه‌ی رخدادها.">
+<link rel="canonical" href="https://hmt12856.pages.dev/watch.html">
+<style>
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#01100f;color:#e6fff7;padding:14px;line-height:1.7}
+h1{font-size:1.2rem;color:#f2bb3c;margin:4px 0}h2{font-size:1rem;color:#9dffe9;margin:14px 0 6px}
+.box{background:#06201d;border:1px solid #1d5c52;border-radius:14px;padding:12px;margin:10px 0}
+input,select,button{font:inherit;padding:9px;border-radius:8px;border:1px solid #2a6b60;background:#021614;color:#e6fff7;box-sizing:border-box;width:100%;margin:3px 0}
+button{background:linear-gradient(180deg,#fbe08c,#c4881d);color:#2a1a02;font-weight:800;border:0;cursor:pointer}
+button.g{background:#021614;color:#9dffe9;border:1px solid #2a6b60;width:auto;padding:6px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.msg{color:#f0b429;font-size:.85rem;min-height:1.2em}
+.hit{color:#3ee08f;font-weight:800}.off{opacity:.5}
+</style><script src="/js/hmt-store.js"></script>
+<script src="/js/engines/watchlist-engine.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/hmt-theme.css"></head><body>
+<a href="/" style="color:#9dffe9">← بازگشت به سایت</a>
+<h1>دیده‌بان فرصت‌ها و هشدارهای بازار</h1>
+<p style="font-size:.85rem;color:#b8c4d9">هشدار فقط وقتی ثبت می‌شود که قیمتی که خودتان وارد کرده‌اید به شرط برسد. این قیمت، داده زنده بازار نیست و سیگنال خرید نیست.</p>
+<div class="box"><h2>تعریف هشدار</h2>
+<div class="grid"><input id="sym" placeholder="نماد"><select id="cond"><option value="above">رسیدن به یا بالاتر از</option><option value="below">رسیدن به یا پایین‌تر از</option></select><input id="target" inputmode="decimal" placeholder="قیمت هدف"><button id="add">ثبت هشدار</button></div><div class="msg" id="m1"></div></div>
+<div class="box"><h2>بررسی قیمت</h2><div class="grid"><input id="chkSym" placeholder="نماد"><input id="chkPrice" inputmode="decimal" placeholder="قیمت مشاهده‌شده"><button id="check" style="grid-column:span 2">بررسی هشدارها</button></div><div class="msg" id="m2"></div></div>
+<div class="box"><h2>هشدارها</h2><div id="alerts"></div></div>
+<div class="box"><h2>تاریخچه‌ی هشدارهای فعال‌شده</h2><div id="log"></div></div>
+<script>
+(function(){
+var st={alerts:[],log:[]};
+function api(body){return HMTStore.call(body);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function render(){
+  document.getElementById('alerts').innerHTML=st.alerts.map(function(a){return '<div class="box '+(a.active?'':'off')+'" style="padding:8px"><b>'+esc(a.symbol)+'</b> '+(a.cond==='above'?'≥':'≤')+' '+a.target.toLocaleString('fa-IR')+
+  ' · '+(a.active?'فعال':(a.triggeredAt?'فعال‌شده':'غیرفعال'))+'<div class="grid" style="margin-top:6px"><button class="g" data-t="'+a.id+'">'+(a.active?'غیرفعال':'فعال')+'</button><button class="g" data-d="'+a.id+'">حذف</button></div></div>';}).join('')||'<p>هشداری تعریف نشده است.</p>';
+  document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){api({action:'alert.toggle',id:b.dataset.t}).then(load);};});
+  document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){api({action:'alert.remove',id:b.dataset.d}).then(load);};});
+  document.getElementById('log').innerHTML=st.log.map(function(l){return '<div>'+new Date(l.at).toLocaleString('fa-IR')+' · <b>'+esc(l.symbol)+'</b> به '+Number(l.price).toLocaleString('fa-IR')+' رسید (هدف '+Number(l.target).toLocaleString('fa-IR')+')</div>';}).join('')||'<p>رخدادی ثبت نشده است.</p>';
+}
+function load(){api().then(function(j){st.alerts=j.alerts||[];st.log=j.log||[];render();});}
+document.getElementById('add').onclick=function(){
+  api({action:'alert.add',symbol:document.getElementById('sym').value,cond:document.getElementById('cond').value,target:document.getElementById('target').value}).then(function(j){
+    document.getElementById('m1').textContent=j.ok?'هشدار ثبت شد':(j.message||'خطا');
+    if(j.ok){document.getElementById('sym').value='';document.getElementById('target').value='';st.alerts=j.alerts;st.log=j.log;render();}
+  });
+};
+document.getElementById('check').onclick=function(){
+  var sym=document.getElementById('chkSym').value.trim().toUpperCase(),price=document.getElementById('chkPrice').value;
+  var hits=st.alerts.filter(function(a){return a.active&&a.symbol===sym;});
+  if(!hits.length){document.getElementById('m2').textContent='هشدار فعالی برای این نماد نیست.';return;}
+  Promise.all(hits.map(function(a){return api({action:'alert.check',id:a.id,price:price});})).then(function(res){
+    var last=res[res.length-1];st.alerts=last.alerts;st.log=last.log;render();
+    var n=0;hits.forEach(function(a){var s=st.alerts.find(function(x){return x.id===a.id});if(s&&!s.active&&s.triggeredAt)n++;});
+    document.getElementById('m2').textContent=n?n+' هشدار فعال شد.':'هیچ‌کدام به شرط نرسیدند.';
+  });
+};
+load();
+})();
+</script><script src="/js/side-gates.js"></script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>

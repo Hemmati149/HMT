@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تنظیم چندقیمتی | ناخدای پرتفوی</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:Tahoma,sans-serif;background:#030b12;color:#e8f4ff;padding:14px;line-height:1.6}
+input,button{font:inherit;padding:8px;margin:4px 0;width:100%;border-radius:8px;border:1px solid #245;background:#061018;color:#e8f4ff}
+button{background:linear-gradient(180deg,#fbe08c,#c4881d);color:#1a1200;font-weight:800}
+a{color:#00d4ff}.box{border:1px solid #245;border-radius:12px;padding:10px;margin:8px 0}
+</style>
+</head>
+<body>
+<p><a href="/dashboard.html">داشبورد</a> · <a href="/prices.html">تابلوی ۱۵ نرخ</a></p>
+<h1>افزودن نماد دو یا سه‌قیمتی</h1>
+<p>نام نماد را بنویسید (ارز، اسکناس، بورس، طلا). هر سطر: شماره منبع، قیمت، زمان. ذخیره فقط در همین مرورگر است.</p>
+<div class="box">
+<input id="name" placeholder="نام نماد">
+<input id="n1" placeholder="شماره منبع ۱"><input id="p1" placeholder="قیمت ۱"><input id="t1" placeholder="زمان ۱">
+<input id="n2" placeholder="شماره منبع ۲"><input id="p2" placeholder="قیمت ۲"><input id="t2" placeholder="زمان ۲">
+<input id="n3" placeholder="شماره منبع ۳ (اختیاری)"><input id="p3" placeholder="قیمت ۳"><input id="t3" placeholder="زمان ۳">
+<button id="add" type="button">ثبت در فهرست چندقیمتی</button>
+</div>
+<div id="list"></div>
+<script>
+var KEY="hmt-multi-prices";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function save(a){localStorage.setItem(KEY,JSON.stringify(a));paint()}
+function paint(){
+  document.getElementById("list").innerHTML=load().map(function(it,i){
+    return '<div class="box"><b>'+it.name+'</b><br>'+(it.rows||[]).map(function(r){return 'منبع '+r.n+' — '+r.price+' — '+r.time;}).join("<br>")+'<br><button type="button" data-i="'+i+'">حذف</button></div>';
+  }).join("")||"<p>موردی نیست.</p>";
+  document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var a=load();a.splice(+b.dataset.i,1);save(a);};});
+}
+document.getElementById("add").onclick=function(){
+  var rows=[];
+  [[ "n1","p1","t1"],["n2","p2","t2"],["n3","p3","t3"]].forEach(function(k){
+    var n=document.getElementById(k[0]).value.trim(), p=document.getElementById(k[1]).value.trim(), t=document.getElementById(k[2]).value.trim();
+    if(n&&p) rows.push({n:n,price:p,time:t});
+  });
+  var name=document.getElementById("name").value.trim();
+  if(!name||!rows.length) return;
+  var a=load(); a.push({name:name,rows:rows}); save(a);
+};
+paint();
+</script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>

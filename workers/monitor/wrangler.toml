@@ -1,0 +1,8 @@
+name = "hmt-monitor"
+main = "index.js"
+compatibility_date = "2025-01-01"
+[triggers]
+crons = ["*/5 * * * *"]
+[[kv_namespaces]]
+binding = "HMT_KV"
+id = "REPLACE_WITH_SAME_KV_ID_AS_PAGES"

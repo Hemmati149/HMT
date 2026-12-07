@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS vip_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, username TEXT, contact TEXT NOT NULL, note TEXT, ip TEXT, status TEXT NOT NULL DEFAULT 'new' CHECK(status IN ('new','done')), created_at TEXT NOT NULL);

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>داشبورد | ناخدای پرتفوی | پدرام (حاج اسماعیل) همتی</title>
+<meta name="description" content="داشبورد ناخدای پرتفوی: درگاه‌ها، قیمت چندمنبعی، سرویس‌های دعوت و مسیر سرمایه‌گذار. آموزشی است نه توصیه مالی.">
+<link rel="canonical" href="https://hmt12856.pages.dev/dashboard.html">
+<meta name="robots" content="index,follow">
+<style>
+:root{--bg:#061018;--card:#0e1c28;--line:#1e3a4c;--cyan:#00d4ff;--gold:#f0b429;--text:#e8f4ff;--dim:#8aa0b8}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Vazirmatn,sans-serif}
+body{min-height:100dvh;max-height:none;padding:8px 10px calc(150px + env(safe-area-inset-bottom));line-height:1.55}
+header{display:flex;align-items:center;gap:8px}
+h1{font-size:1.05rem;color:var(--gold);margin:0;flex:1}
+button,input,select{font:inherit}
+.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#0a1620;color:var(--cyan);font-size:1.3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}
+h2{font-size:.92rem;margin:0 0 6px;color:var(--cyan)}
+.dim{color:var(--dim);font-size:.75rem;margin:0}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#0a1620;color:var(--text);border-radius:999px;padding:6px 10px;font-size:.75rem}
+.acc>button{width:100%;text-align:right;background:#102433;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:6px}
+.panel{display:none;padding:8px;font-size:.8rem}
+.panel.on{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.price b{display:block;color:var(--gold);font-size:.78rem}
+.price{background:#09141c;border-radius:10px;padding:8px;font-size:.72rem}
+.svc{background:#fff;color:#14202b;border-radius:12px;padding:8px;margin:6px 0}
+.svc small{color:#456}
+.svc button,.svc a.btn{background:#0b6b4a;color:#fff;border:0;border-radius:8px;padding:6px 8px;text-decoration:none;display:inline-block;margin:4px 4px 0 0;font-size:.75rem}
+.gold .svc{box-shadow:inset 3px 0 #c9a227}
+#menu{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:50}
+#menu.on{display:block}
+#drawer{background:#07131c;width:min(100%,360px);height:100%;overflow:auto;padding:12px;border-left:1px solid var(--line)}
+#drawer a{display:block;color:var(--text);text-decoration:none;padding:8px 0;border-bottom:1px solid #14303c}
+.lock{filter:none;background:repeating-linear-gradient(135deg,#10202a,#10202a 8px,#0c1a22 8px,#0c1a22 16px);color:var(--dim);border-radius:10px;padding:10px;font-size:.78rem}
+.warn{font-size:.72rem;color:#e7c56a}
+.menu-btn{position:sticky;top:0}
+</style>
+<style id="hmt-dashboard-upgrade">
+:root{--dash-glow:rgba(0,212,255,.22)}
+body{background:radial-gradient(ellipse at 50% -12%,#142b40 0,#061018 48%,#03080e 100%);}
+.dash-shell{max-width:1180px;margin:12px auto 28px}
+.dash-hero{position:relative;overflow:hidden;border:1px solid rgba(0,212,255,.34);border-radius:20px;padding:18px;background:linear-gradient(125deg,rgba(8,31,48,.98),rgba(12,21,37,.96) 58%,rgba(54,39,12,.6));box-shadow:0 12px 35px #0005}
+.dash-hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #00d4ff22;border-radius:50%;left:-70px;top:-105px;box-shadow:0 0 0 22px #00d4ff0b,0 0 0 48px #00d4ff08}
+.dash-kicker{color:#00d4ff;font-size:.72rem;letter-spacing:.08em}.dash-hero h2{font-size:1.35rem;color:#f5c45b;margin:5px 0}.dash-hero p{color:#b5c8d8;font-size:.82rem;max-width:760px;margin:4px 0 12px}
+.dash-status{display:flex;gap:8px;flex-wrap:wrap}.dash-pill{border:1px solid #00d4ff35;background:#061521;color:#d9f6ff;padding:6px 10px;border-radius:999px;font-size:.72rem}
+.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:10px 0}.dash-tile{display:flex;flex-direction:column;gap:5px;min-height:112px;padding:12px;border:1px solid #1d4054;border-radius:15px;background:linear-gradient(145deg,#102334,#091521);text-decoration:none;color:#edf8ff;transition:.18s}.dash-tile:hover{transform:translateY(-2px);border-color:#00d4ff;box-shadow:0 8px 22px #0005}.dash-tile b{color:#f4c35b;font-size:.88rem}.dash-tile span{font-size:.72rem;color:#a8bdce}.dash-tile i{font-style:normal;font-size:1.25rem}
+.dash-section{margin:12px 0;padding:13px;border:1px solid #1c3b4e;border-radius:16px;background:rgba(10,24,36,.88)}.dash-section h2{font-size:.95rem;color:#00d4ff;margin:0 0 8px}.dash-section p{font-size:.76rem;color:#9eb3c5;margin:0 0 8px}.dash-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.dash-links a{display:block;text-decoration:none;color:#e4f5ff;border:1px solid #23475a;background:#0b1a27;padding:9px;border-radius:10px;font-size:.76rem}.dash-links a:hover{border-color:#e5b64a;color:#f5d27b}
+.dash-clock{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.dash-clock span{font-variant-numeric:tabular-nums;color:#f5c45b;font-weight:700}
+.dash-warning{border-right:3px solid #e6b64e;padding:8px 10px;background:#211b0d;color:#e9d39c;border-radius:8px;font-size:.72rem;margin-top:10px}
+@media(max-width:850px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.dash-grid{gap:7px}.dash-tile{min-height:104px;padding:10px}.dash-links{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/hmt-theme.css"></head>
+<body><nav style="position:relative;z-index:99;display:flex;gap:8px;flex-wrap:wrap;padding:9px 12px;background:#081525;border-bottom:1px solid #00d4ff"><a href="/gates/nakhoda.html" style="color:#00e5ff">عرشه فرماندهی</a><a href="/gates/calc.html" style="color:#f5b942">مرکز محاسبه‌گر</a><a href="/dashboard.html" style="color:#dcecff">داشبورد</a></nav>
+<header>
+  <button class="icon" id="openMenu" aria-label="منو">☰</button>
+  <h1>داشبورد ناخدای پرتفوی</h1>
+</header>
+<p class="dim">ورود از سکان به این صفحه است. رادار صفحهٔ جداست. آموزشی است، نه توصیهٔ مالی.</p>
+<main class="dash-shell" aria-label="میز عملیاتی داشبورد">
+<section id="hmt-top-tickers" aria-label="چهار تیکر بازار" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 12px">
+<style>#hmt-top-tickers .tk{background:#0d1a2b;border:1px solid rgba(0,229,255,.25);border-radius:12px;padding:9px 10px;font-size:.78rem;color:#cfe}#hmt-top-tickers .tk b{color:#f5b942}#hmt-top-tickers .tk .v{font-size:1rem;font-weight:800;direction:ltr;text-align:right}#hmt-top-tickers .tk small{display:block;color:#8aa0b8;font-size:.64rem}#hmt-top-tickers .bad{border-color:rgba(244,63,94,.5)}</style></section>
+<script id="hmt-top-tickers-js">(function(){var N={bourse:"بورس",farabourse:"فرابورس",commodity_energy:"کالا و انرژی",crypto:"رمزارز"},S={UNAVAILABLE:"منبع متصل نیست",STALE:"داده قدیمی",OK:"معتبر"};
+function f(n){try{return Number(n).toLocaleString("fa-IR")}catch(e){return n}}
+function paint(items){var box=document.getElementById("hmt-top-tickers");box.querySelectorAll(".tk").forEach(function(e){e.remove()});
+items.forEach(function(i){var d=document.createElement("div");var ok=i.status==="OK";d.className="tk"+(ok?"":" bad");
+var h="<b>"+(N[i.market]||i.market)+"</b>";
+if(i.value!=null){var ar=i.direction==="up"?"▲":i.direction==="down"?"▼":"";h+='<div class="v">'+f(i.value)+" "+(i.unit||"")+"</div><small>تغییر: "+(i.change!=null?ar+" "+f(i.change):"—")+"</small><small>منبع: "+(i.sourceName||"—")+"</small><small>به‌روزرسانی: "+(i.fetchedAt?new Date(i.fetchedAt).toLocaleTimeString("fa-IR",{timeZone:"Asia/Tehran"}):"—")+"</small>";}
+else h+='<div class="v">—</div>';
+h+="<small>وضعیت: "+(S[i.status]||i.status)+"</small>";d.innerHTML=h;box.appendChild(d)})}
+function load(){fetch("/api/ticker",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){paint(j.items)}).catch(function(){paint(Object.keys(N).map(function(m){return{market:m,status:"UNAVAILABLE"}}))})}
+load();setInterval(load,60000)})();</script>
+<section id="hmt-daily-slot" aria-label="آیه و سخن حکیمانه‌ی امروز" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 12px"></section>
+<style>#hmt-daily-slot .hd-card{background:#0d1a2b;border:1px solid rgba(0,229,255,.25);border-radius:14px;padding:12px}#hmt-daily-slot .hd-ayah{border-color:rgba(245,185,66,.5)}#hmt-daily-slot .hd-t{font-size:.76rem;color:#00e5ff;margin-bottom:6px}#hmt-daily-slot .hd-ayah .hd-t{color:#f5b942}#hmt-daily-slot .hd-ar{font-family:Amiri,'Scheherazade New',serif;font-size:1.2rem;line-height:2;color:#fff}#hmt-daily-slot .hd-fa{font-size:.82rem}#hmt-daily-slot .hd-m,#hmt-daily-slot .hd-n{font-size:.68rem;color:#8aa0b8;margin-top:4px}#hmt-daily-slot .hd-w{font-size:.64rem;color:#f0b429;margin-top:4px}#hmt-daily-slot .hd-a{color:#00e5ff;font-size:.74rem}</style>
+<script src="/js/hmt-daily.js"></script>
+<section class="dash-hero">
+ <div class="dash-kicker">HMT12856 · OPERATIONAL BRIDGE</div>
+ <h2>میز عملیاتی ناخدای پرتفوی</h2>
+ <p>داشبورد، نقطه شروع کاربر است: وضعیت سامانه، دسترسی مستقیم به ابزارها و انتقال هر وظیفه به دروازه تخصصی خودش. رادار تخصصی مستقل باقی می‌ماند؛ اما میانبرها و خلاصه عملیاتی آن از اینجا در دسترس‌اند.</p>
+ <div class="dash-status"><span class="dash-pill">۸ دروازه تخصصی</span><span class="dash-pill">مرکز محاسبه‌گر مشترک</span><span class="dash-pill">چهار گروه بازار</span><span class="dash-pill">نمایش داده فقط با منبع معتبر</span></div>
+ <div class="dash-clock"><span>تهران: <b id="dashTehran">--:--:--</b></span><span>تاریخ: <b id="dashDate">—</b></span><span>استانبول: <b id="dashIstanbul">--:--:--</b></span></div>
+ <div class="dash-warning">وضعیت زنده بازار و خبر تنها زمانی معتبر است که منبع مربوطه پاسخ داده و زمان دریافت ثبت شده باشد. این داشبورد عدد یا خبر ساختگی تولید نمی‌کند.</div>
+</section>
+<section class="dash-grid" aria-label="دسترسی سریع">
+ <a class="dash-tile" href="/radar.html#view-radar"><i>📡</i><b>رادار بازار</b><span>پایش کلان، نرخ و ابزارهای رصد</span></a>
+<a class="dash-tile" href="/gates/nakhoda.html"><i>🧭</i><b>ناخدا</b><span>میز فرمان و پروتکل مدیریت سبد</span></a>
+<a class="dash-tile" href="/gates/markets.html"><i>📊</i><b>گروه‌ها و بازارها</b><span>بورس، فرابورس، کالا و انرژی، رمزارز</span></a>
+<a class="dash-tile" href="/prices.html"><i>💱</i><b>۱۵ نرخ مرجع</b><span>منبع و زمان آخرین ثبت</span></a>
+<a class="dash-tile" href="/market.html"><i>🧾</i><b>تابلوی نمادها</b><span>قیمت و وضعیت با منبع زنده</span></a>
+<a class="dash-tile" href="/gates/calc.html"><i>🧮</i><b>مرکز محاسبه‌گر</b><span>ابزارهای مالی مشترک</span></a>
+<a class="dash-tile" href="/decision.html"><i>⚖️</i><b>اتاق تصمیم</b><span>دارایی، بازده و ریسک سبد</span></a>
+<a class="dash-tile" href="/watch.html"><i>🔔</i><b>دیده‌بان</b><span>تعریف و پیگیری هشدارها</span></a>
+<a class="dash-tile" href="/vip.html"><i>💎</i><b>VIP · میز ویژه</b><span>ابزار ریسک، حباب سکه، شاخص‌ها</span></a>
+<a class="dash-tile" href="/gates/writing.html"><i>📖</i><b>نگارش</b><span>دانشنامه ۳۸ فصل و مقالات</span></a>
+<a class="dash-tile" href="/gates/legacy.html"><i>🕊️</i><b>میراث</b><span>پارلا و فرهان</span></a>
+<a class="dash-tile" href="/gates/network.html"><i>🔗</i><b>ارتباط</b><span>پایگاه‌ها و راه‌های ارتباط</span></a>
+<a class="dash-tile" href="/gates/protocol.html"><i>📐</i><b>پروتکل HMT12856</b><span>فرمول وزن و پله‌گذاری</span></a>
+<a class="dash-tile" href="/daily.html"><i>🌙</i><b>آیه، حکمت و بزرگان</b><span>محتوای روزانه</span></a>
+<a class="dash-tile" href="/support.html"><i>🤝</i><b>حمایت</b><span>از ناخدای پرتفوی</span></a>
+</section>
+<section class="dash-section"><h2>مرکز پایش و بازار</h2><p>قابلیت‌های باقی‌مانده از نمای رادار در اینجا به‌صورت میانبر عملیاتی گردآوری شده‌اند؛ صفحه تخصصی هر قابلیت در دروازه مربوطه باز می‌شود.</p><div class="dash-links">
+<a href="/gates/radar.html">رادار دو‌لایه و پایش خودکار</a><a href="/market.html">تابلوی نماد و تلاش اتصال بازار</a><a href="/prices.html">نرخ ارز، طلا و فلزات</a><a href="/gates/markets.html">گروه‌های بازار و جست‌وجوی نماد</a><a href="/watch.html">هشدار قیمت و تاریخچه دیده‌بان</a><a href="/sources.html">منابع داده و اعتبارسنجی</a>
+</div></section>
+<section class="dash-section"><h2>میز تحلیل و تصمیم</h2><p>ابزارهای تحلیلی و محاسباتی در صفحات مستقل خود اجرا می‌شوند و از یک موتور محاسباتی مشترک استفاده می‌کنند.</p><div class="dash-links">
+<a href="/gates/calc.html">سود و زیان، درصد تغییر و سود مرکب</a><a href="/gates/calc.html#average">میانگین خرید چندمرحله‌ای</a><a href="/gates/calc.html#weights">وزن دارایی و تمرکز HHI</a><a href="/gates/protocol.html">پروتکل HMT12856 و پلکان ورود</a><a href="/decision.html">ساختار و ارزیابی پرتفوی</a><a href="/gates/learn-candle.html">آموزش کندل و رفتار قیمت</a>
+</div></section>
+<section class="dash-section"><h2>دانش، ارتباط و میراث</h2><div class="dash-links">
+<a href="/gates/writing.html">نگارش: دانشنامه و مقالات</a><a href="/gates/network.html">شبکه و پایگاه‌های مرتبط</a><a href="/gates/legacy.html">میراث پارلا و فرهان</a><a href="/daily.html">آیه، حکمت و سخنان امروز</a><a href="/support.html">حمایت از پروژه</a><a href="/vip.html">میز ویژه ناخدا (VIP)</a>
+</div></section>
+<div style="text-align:center;margin:26px 0 8px;opacity:.35;font-size:.7rem"><a href="/account.html" style="color:#8aa0b8">ورود مدیر</a></div></main>
+<script id="hmt-dashboard-clock">
+(function(){function tick(){try{var now=new Date();var f=function(zone){return new Intl.DateTimeFormat('fa-IR',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now)};var d=function(zone){return new Intl.DateTimeFormat('fa-IR',{timeZone:zone,year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(now)};var a=document.getElementById('dashTehran'),b=document.getElementById('dashIstanbul'),c=document.getElementById('dashDate');if(a)a.textContent=f('Asia/Tehran');if(b)b.textContent=f('Europe/Istanbul');if(c)c.textContent=d('Asia/Tehran')}catch(e){}}tick();setInterval(tick,1000)})();
+</script>
+
+
+<div class="card">
+  <h2>تیکر اصلی سئو</h2>
+  <p class="dim" id="seoTicker">ناخدای پرتفوی، مدیریت دارایی، بورس، فرابورس، طلا، سکه، ارز، دیده‌بان، اتاق تصمیم، پدرام (حاج اسماعیل) همتی</p>
+</div>
+
+<div class="card" id="tickers">
+  <h2>تیکرهای قابل باز شدن</h2>
+  <p class="dim">فقط یکی باز می‌ماند. تیکر قبلی خودش بسته می‌شود.</p>
+  <div class="acc"></div>
+</div>
+
+<div class="card">
+  <h2>پانزده قلم — دو منبع</h2>
+  <p class="dim">روی کارت فقط «منبع ۱» و «منبع ۲» است. نام منبع نوشته نمی‌شود. اگر خوراک ثبت‌شده باشد همان رقم و زمان می‌آید؛ اگر نباشد خط تیره می‌ماند. رقم ساخته نمی‌شود.</p>
+  <div class="row" id="sessions"></div>
+  <div class="grid" id="prices"></div>
+  <p><a href="/gates/learn-sessions.html">فرمول پایش صبح تا شب</a> · <a href="/gates/learn-candle.html">کندل‌خوانی آموزشی</a></p>
+</div>
+
+<div class="card">
+  <h2>سرویس‌های ویژه و پرتکرار</h2>
+  <p class="dim">هدیه را خود سرویس می‌دهد. این سایت تضمین پرداخت ندارد.</p>
+  <div class="row">
+    <button class="chip" data-sort="order">جدیدتر در فهرست</button>
+    <button class="chip" data-sort="name">نام</button>
+    <button class="chip" data-sort="reward">هدیه</button>
+  </div>
+  <div id="featured"></div>
+</div>
+
+<div class="card">
+  <h2>مسیر سرمایه‌گذار</h2>
+  <p class="dim" id="progress">۰ از ۵ ایستگاه عملیاتی برای مهمان</p>
+  <ol id="path"></ol>
+  <p class="warn">آزمون، چراغ راهنما و نتیجهٔ VIP داخل این فایل نیست. Supabase وصل نشده؛ امنیت جعلی ساخته نشد.</p>
+</div>
+
+<div class="card" id="sourcesBox">
+  <button class="chip" id="srcBtn" type="button">منابع</button>
+  <div id="srcPanel" class="panel">
+    <table style="width:100%;font-size:.75rem;border-collapse:collapse">
+      <tr><th>منبع</th><th>نشانی</th><th>زمان</th><th>وضعیت</th></tr>
+      <tr><td>تابع تابلوی بازار</td><td>/api/market/tsetmc?op=watch</td><td id="t1">—</td><td>Cloudflare Pages Function؛ وابسته به دسترسی TSETMC</td></tr>
+      <tr><td>تابع نرخ</td><td>/api/ticker</td><td id="t2">—</td><td>Cloudflare KV؛ بدون دادهٔ تأییدشده = ناموجود</td></tr>
+      <tr><td>فهرست نماد عمومی</td><td>/data/symbols-public.json</td><td>۱۴۰۵</td><td>بدون قیمت</td></tr>
+    </table>
+    <p>از مالکان و تیم‌های همهٔ منابع داده، که با زحمت و صداقت اطلاعات و ارقام و اخبار بازارهای سرمایه‌پذیر را در اختیار همگان می‌گذارند، صمیمانه سپاسگزاریم. برای آن‌ها آرزوی سلامت، برکت، روزی حلال و پایداری کسب‌وکار داریم. خدایا، هر که در مسیر شفافیت و آگاهی مردم تلاش می‌کند، یار و نگهدارش باش.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>تنظیمات همین مرورگر</h2>
+  <p class="dim">ویرایش سرویس و قیمت دستی فقط در این مرورگر ذخیره می‌شود، نه پایگاه داده. ورود مالک سمت سرور هنوز به متغیر محیطی نیاز دارد.</p>
+  <label class="dim"><input type="checkbox" id="shot"> بازدارندهٔ ضبط (پیش‌فرض خاموش). مرورگر اسکرین‌شات را واقعاً ممنوع نمی‌کند.</label>
+  <div id="ownerTools"></div>
+</div>
+
+<div id="menu"><div id="drawer"></div></div>
+<script>
+(function(){
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]});}
+var KEY="hmt-services-v1", PKEY="hmt-prices-v1";
+var gates=[["داشبورد","/dashboard.html"],["رادار","/radar.html#view-radar"],["ناخدا","/gates/nakhoda.html"],["VIP","/vip.html"],["بازارها","/gates/markets.html"],["پروتکل","/gates/protocol.html"],["دانشنامه","/gates/encyclopedia.html"],["شبکه","/gates/network.html"],["میراث","/gates/legacy.html"],["محاسبه","/gates/calc.html"],["تصمیم","/decision.html"],["دیده‌بان","/watch.html"],["تابلو","/market.html"]];
+document.getElementById("openMenu").onclick=function(){document.getElementById("menu").classList.add("on");};
+document.getElementById("menu").onclick=function(e){if(e.target.id==="menu")e.currentTarget.classList.remove("on");};
+function services(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.length)return s;}catch(e){}return null;}
+function saveS(list){localStorage.setItem(KEY,JSON.stringify(list));}
+fetch("/data/services.json").then(function(r){return r.json()}).then(function(d){
+  var list=services()||d.items;
+  if(!services()) saveS(list);
+  window.__sv=list; paintFeat("order"); paintDrawer(); paintOwner();
+});
+function paintFeat(sort){
+  var list=(window.__sv||[]).filter(function(x){return x.is_active&&x.is_featured&&!x.owner_only&&x.referral_link;});
+  list.sort(function(a,b){if(sort==="name")return a.name.localeCompare(b.name,"fa"); if(sort==="reward")return (b.reward||"").localeCompare(a.reward||"","fa"); return a.order-b.order;});
+  document.getElementById("featured").innerHTML=list.map(function(x){
+    var gold=/طلا|سکه|نقره|مس/.test(x.category+x.name)?" gold":"";
+    var code=x.referral_code&&x.referral_code!=="در لینک"?x.referral_code:"";
+    return '<article class="svc'+gold+'"><b>'+esc(x.name)+'</b> <small>'+esc(x.category)+'</small><div>'+esc(x.description)+'</div><div>کد: '+esc(code||"—")+'</div><div>'+esc(x.reward)+'</div>'+
+      (x.referral_link?'<a class="btn" target="_blank" rel="noopener" href="'+esc(x.referral_link)+'">ثبت‌نام / دریافت هدیه</a>':'')+
+      (code?'<button type="button" data-copy="'+esc(code)+'">کپی کد</button>':'')+'</article>';
+  }).join("")||"<p>موردی نیست</p>";
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-sort]"); if(b) paintFeat(b.getAttribute("data-sort"));
+  var c=e.target.closest("[data-copy]"); if(c){navigator.clipboard.writeText(c.getAttribute("data-copy")); c.textContent="کپی شد";}
+});
+function paintDrawer(){
+  var list=window.__sv||[];
+  var cats={};
+  list.filter(function(x){return x.is_active&&!x.owner_only;}).forEach(function(x){(cats[x.category]||(cats[x.category]=[])).push(x);});
+  var html="<b>درگاه‌ها</b>"+gates.map(function(g){return '<a href="'+g[1]+'">'+g[0]+'</a>';}).join("")+"<b>همه سرویس‌ها</b>";
+  Object.keys(cats).forEach(function(cat){
+    html+="<b>"+esc(cat)+"</b>"+cats[cat].map(function(x){return '<a target="_blank" rel="noopener" href="'+esc(x.referral_link||"#")+'">'+esc(x.name)+'</a>';}).join("");
+  });
+  html+='<a href="/gates/learn-candle.html">کندل‌خوانی</a>';
+  document.getElementById("drawer").innerHTML=html;
+}
+var sessions=["صبح","ظهر","عصر","شب"];
+document.getElementById("sessions").innerHTML=sessions.map(function(s){return '<button class="chip" type="button" data-ses="'+s+'">'+s+'</button>';}).join("");
+var ses="صبح";
+document.getElementById("sessions").onclick=function(e){var b=e.target.closest("[data-ses]"); if(!b)return; ses=b.getAttribute("data-ses"); paintPrices();};
+function priceState(){try{return JSON.parse(localStorage.getItem(PKEY)||"{}");}catch(e){return {}}}
+function paintPrices(){
+  var alias={oldcoin:"old",gold18:"g18",silveroz:"ag_oz",silverg:"ag_g"};
+  function fmt(p,unit){
+    var n=Number(p);
+    if(!isFinite(n)) return "—";
+    var u=unit||"";
+    if(u==="ریال"){ n=Math.round(n/10); u="تومان"; }
+    return n.toLocaleString("fa-IR",{maximumFractionDigits:2})+(u?" "+u:"");
+  }
+  Promise.all([
+    fetch("/data/instruments.json").then(function(r){return r.json()}),
+    fetch("/data/rates-15.json").then(function(r){return r.json()}).catch(function(){return {items:[]}})
+  ]).then(function(pair){
+    var d=pair[0], rates=pair[1], by={};
+    (rates.items||[]).forEach(function(it){by[it.id]=it;});
+    var st=priceState();
+    document.getElementById("prices").innerHTML=d.items.map(function(it){
+      var manual=(st[it.id]||{})[ses];
+      if(manual&&manual.s1&&manual.s1!=="—"){
+        return '<div class="price"><b>'+esc(it.name)+'</b><div>منبع ۱ : '+esc(manual.s1)+' — '+esc(manual.t1||"ثبت مالک")+'</div><div>منبع ۲ : '+esc(manual.s2||"—")+' / '+esc(manual.t2||"پایش لحظه‌ای")+'</div></div>';
+      }
+      var rt=by[alias[it.id]||it.id];
+      if(!rt||!(rt.sources||[]).length){
+        var why=rt&&rt.missing?rt.missing:"ثبت نشده";
+        return '<div class="price"><b>'+esc(it.name)+'</b><div>منبع ۱ : — — '+esc(why)+'</div><div>منبع ۲ : — / پایش لحظه‌ای بدون پاسخ</div></div>';
+      }
+      var s1=null,s2=null;
+      (rt.sources||[]).forEach(function(s){ if(String(s.n)==="1") s1=s; if(String(s.n)==="2") s2=s; });
+      var a=s1?fmt(s1.price,rt.unit)+" — "+s1.time:"— — ثبت نشده";
+      var b=s2?fmt(s2.price,rt.unit)+" / "+s2.time+" · پایش ثبت‌شده":"— / پایش لحظه‌ای بدون پاسخ";
+      return '<div class="price"><b>'+esc(it.name)+'</b><div>منبع ۱ : '+esc(a)+'</div><div>منبع ۲ : '+esc(b)+'</div></div>';
+    }).join("");
+  });
+}
+paintPrices();
+var tickers=[
+  ["نرخ ارز و طلا","نوع: پایش","اعداد فقط پس از پاسخ منبع. فعلاً خط تیره."],
+  ["بورس","نوع: تابلو","اتصال TSETMC روی آپلود استاتیک Cloudflare برقرار نیست."],
+  ["انرژی و رمزارز","نوع: نفت و بیت‌کوین","منبع دوم لحظه‌ای هنوز وصل نشده."]
+];
+var acc=document.querySelector("#tickers .acc"), open=-1;
+acc.innerHTML=tickers.map(function(t,i){return '<button type="button" data-i="'+i+'">'+t[0]+' · '+t[1]+'</button><div class="panel" id="tp'+i+'">'+t[2]+'<div><button type="button" data-ref="'+i+'">بروزرسانی</button> <span id="tr'+i+'">هنوز واکشی نشده</span></div></div>';}).join("");
+acc.onclick=function(e){
+  var b=e.target.closest("[data-i]");
+  if(b){var i=+b.getAttribute("data-i"); open=open===i?-1:i; document.querySelectorAll("#tickers .panel").forEach(function(p,idx){p.classList.toggle("on",idx===open);});}
+  var r=e.target.closest("[data-ref]");
+  if(r){document.getElementById("tr"+r.getAttribute("data-ref")).textContent="تلاش شد؛ منبع زنده پاسخ ثبت‌شده ندارد. "+new Date().toLocaleString("fa-IR");}
+};
+var stations=[
+  ["قبل از معامله","جلوگیری از عجله. ابزار عملیاتی قفل است."],
+  ["حین نگهداری","صبر و حد ضرر. ابزار قفل است."],
+  ["بعد از معامله","یادداشت شخصی بعداً فقط برای خود کاربر، روی سرور."],
+  ["شناخت خود","آزمون این فایل نیست."],
+  ["آموزش","متن آموزشی عمومی در دانشنامه و کندل‌خوانی باز است."]
+];
+document.getElementById("path").innerHTML=stations.map(function(s,i){return "<li><b>ایستگاه "+(i+1)+" · "+s[0]+"</b><div class='lock'>شکل ابزار دیده می‌شود، محتوا نه.<br>"+s[1]+"<br><a href='/vip.html'>درخواست عضویت</a></div></li>";}).join("");
+document.getElementById("srcBtn").onclick=function(){var p=document.getElementById("srcPanel"); p.classList.toggle("on");};
+function paintOwner(){
+  var list=window.__sv||[];
+  var pending=list.filter(function(x){return x.owner_only;});
+  document.getElementById("ownerTools").innerHTML="<h2>نصب‌نشده‌ها (فقط همین صفحهٔ تنظیمات مرورگر)</h2>"+pending.map(function(x){return "<div class='dim'>"+esc(x.name)+" · "+esc(x.referral_link)+"</div>";}).join("")+
+    "<p class='dim'>علامت ویژه را با کلیک عوض کنید. ذخیره فقط محلی است.</p>"+
+    list.filter(function(x){return !x.owner_only;}).slice(0,12).map(function(x){return '<button class="chip" data-feat="'+x.id+'">'+(x.is_featured?"ویژه: ":"عادی: ")+esc(x.name)+"</button>";}).join("");
+}
+document.getElementById("ownerTools").onclick=function(e){
+  var b=e.target.closest("[data-feat]"); if(!b)return;
+  (window.__sv||[]).forEach(function(x){if(x.id===b.getAttribute("data-feat")) x.is_featured=!x.is_featured;});
+  saveS(window.__sv); paintFeat("order"); paintOwner();
+};
+var shot=localStorage.getItem("hmt-shot")==="1";
+document.getElementById("shot").checked=shot;
+document.getElementById("shot").onchange=function(){localStorage.setItem("hmt-shot",this.checked?"1":"0");};
+if(shot){
+  document.addEventListener("contextmenu",function(e){e.preventDefault();});
+  document.addEventListener("visibilitychange",function(){document.body.style.filter=document.hidden?"blur(12px)":"";});
+}
+})();
+</script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منابع داده | ناخدای پرتفوی</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:Tahoma,sans-serif;background:#030b12;color:#e8f4ff;padding:16px 16px 80px;line-height:1.7}
+h1{color:#f0b429}table{width:100%;border-collapse:collapse}td,th{border:1px solid #1a3344;padding:8px;text-align:right}
+th{color:#00d4ff} .thanks{margin-top:16px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#1a1408,#0a1218);border:1px solid #f0b429}
+a{color:#00d4ff}
+</style>
+</head>
+<body>
+<p><a href="/dashboard.html">داشبورد</a> · این صفحه قبل از ورود هم باز است.</p>
+<h1>منابع</h1>
+<table>
+<tr><th>نام</th><th>آخرین دریافت این بسته</th><th>وضعیت</th></tr>
+<tr><td>شبکه نرخ TGJU — تابلوی مرجع</td><td id="t1">—</td><td>تاریخ‌دار؛ لحظه‌ای نیست</td></tr>
+<tr><td>شبکه نرخ TGJU — پایش ساعت‌دار</td><td id="t2">—</td><td>فقط ردیف‌هایی که ساعت دارند</td></tr>
+<tr><td>نرخ خرده‌فروشی همان شبکه</td><td id="t1b">—</td><td>منبع دوم سکه، اگر کلید معتبر باشد</td></tr>
+<tr><td>TSETMC</td><td>—</td><td>فقط اگر تابع بازار پاسخ دهد؛ وگرنه قیمت نماد ساخته نمی‌شود</td></tr>
+</table>
+<div class="thanks">
+از مالکان و تیم‌های همهٔ منابع داده، که با زحمت و صداقت اطلاعات و ارقام و اخبار بازارهای سرمایه‌پذیر را در اختیار همگان می‌گذارند، صمیمانه سپاسگزاریم. برای آن‌ها آرزوی سلامت، برکت، روزی حلال و پایداری کسب‌وکار داریم. خدایا، هر که در مسیر شفافیت و آگاهی مردم تلاش می‌کند، یار و نگهدارش باش.
+</div>
+<p>روی کارت قیمت عمومی نام این جدول نوشته نمی‌شود؛ فقط «منبع ۱» و «منبع ۲».</p>
+<script>
+fetch("/data/rates-15.json").then(function(r){return r.json()}).then(function(d){
+  document.getElementById("t1").textContent=d.fetched_at||"—";
+  document.getElementById("t2").textContent=d.fetched_at||"—";
+  document.getElementById("t1b").textContent=d.fetched_at||"—";
+});
+</script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>

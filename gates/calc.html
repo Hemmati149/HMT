@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مرکز محاسبه‌گر یکپارچه | ناخدای پرتفوی</title>
+<meta name="description" content="سود مرکب، درصد تغییر، میانگین خرید و وزن دارایی با محاسبه واقعی.">
+<link rel="canonical" href="https://hmt12856.pages.dev/gates/calc.html">
+<meta name="robots" content="index,follow">
+<style>
+:root{--bg:#030b12;--gold:#f0b429;--cyan:#00d4ff;--text:#e8f4ff;--dim:#8aa0b8;--line:rgba(0,212,255,.22)}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Vazirmatn,sans-serif;background:radial-gradient(ellipse at 20% -10%,#0c2430,var(--bg) 50%);color:var(--text);line-height:1.75;padding:16px 16px 120px}
+@media(min-width:980px){body{padding-inline:160px}}
+a{color:var(--cyan)}h1{color:var(--gold);font-size:1.35rem;margin:8px 0}h2{color:var(--cyan);font-size:1rem}
+.box{background:rgba(6,16,26,.92);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+input,button,select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#061018;color:var(--text);width:100%;margin:4px 0}
+button{background:linear-gradient(180deg,#fbe08c,#c4881d);color:#1a1200;font-weight:800;border:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vipbtn{display:inline-block;margin-top:8px;padding:8px 12px;border-radius:12px;background:linear-gradient(180deg,#3a2a10,#1a1206);color:#f0b429;border:1px solid #f0b429;font-weight:800;cursor:pointer}
+#why{display:none;margin-top:8px;padding:10px;border-radius:12px;background:#071018;border:1px dashed var(--line);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right}
+.nav a{margin-left:8px;font-size:.8rem}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/hmt-theme.css"></head>
+<body>
+<div class="nav"><a href="/">خانه</a><a href="/dashboard.html">داشبورد</a><a href="/gates/nakhoda.html">مرکز فرمان</a></div>
+<h1>مرکز محاسبه‌گر</h1>
+<p style="color:var(--dim)">هر نتیجه از اعدادی است که خودتان وارد می‌کنید.</p>
+
+<div class="box"><h2>سود مرکب</h2>
+<div class="grid"><input id="P" placeholder="اصل"><input id="R" placeholder="نرخ درصد سالانه"><input id="N" placeholder="سال"><button id="b1">حساب کن</button></div><div id="o1"></div></div>
+<div class="box"><h2>درصد تغییر</h2>
+<div class="grid"><input id="A" placeholder="قیمت اول"><input id="B" placeholder="قیمت دوم"><button id="b2">حساب کن</button></div><div id="o2"></div></div>
+<div class="box"><h2>میانگین خرید</h2>
+<p style="color:#8aa0b8">دو خرید را وارد کنید.</p>
+<div class="grid"><input id="q1" placeholder="تعداد ۱"><input id="c1" placeholder="قیمت ۱"><input id="q2" placeholder="تعداد ۲"><input id="c2" placeholder="قیمت ۲"><button id="b3">میانگین</button></div><div id="o3"></div></div>
+<script src="/js/engines/calc-engine.js"></script>
+<script>
+function money(n){return isFinite(n)?Math.round(n).toLocaleString("fa-IR"):"—";}
+document.getElementById("b1").onclick=function(){var r=HMT_CalcEngine.compound(P.value,R.value,N.value);o1.textContent="ارزش نهایی "+money(r.fv)+" | سود "+money(r.profit);};
+document.getElementById("b2").onclick=function(){var p=HMT_CalcEngine.pctChange(A.value,B.value);o2.textContent=p==null?"نامعتبر":"تغییر "+p.toFixed(2)+" درصد";};
+document.getElementById("b3").onclick=function(){var a=HMT_CalcEngine.avgCost([{qty:q1.value,cost:c1.value},{qty:q2.value,cost:c2.value}]);o3.textContent="میانگین هر واحد: "+money(a);};
+</script>
+<button class="vipbtn" type="button" id="whyBtn">چرا VIP؟</button>
+<div id="why"></div>
+<script src="/js/side-gates.js"></script>
+<script>
+document.getElementById("whyBtn").onclick=function(){
+  var box=document.getElementById("why");
+  var q="اگر عضو VIP باشم یا از سایت حمایت کنم، علاوه بر این بخش چه می‌گیرم؟";
+  var a="در VIP، سناریوهای محاسبه‌گر به اتاق تصمیم همان کاربر وصل می‌شود و خروجی JSON قابل دانلود است.";
+  box.style.display="block";
+  box.innerHTML="<b>خدمات</b><div>"+q+"</div><div id='ty'></div>";
+  var i=0,el=document.getElementById("ty");
+  (function step(){ if(i<=a.length){ el.textContent=a.slice(0,i); i++; setTimeout(step,28); } })();
+};
+</script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>

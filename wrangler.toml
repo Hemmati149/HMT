@@ -1,0 +1,11 @@
+name = "hmt12856"
+compatibility_date = "2026-12-03"
+pages_build_output_dir = "."
+
+[vars]
+HMT_PUBLIC_MODE = "1"
+HMT_GATE = "1"
+HMT_GATE_DIFFICULTY = "15"
+
+# The deployment helper provisions a real D1 database and writes its ID here.
+# Never commit placeholder IDs or secrets.

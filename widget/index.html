@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030712">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ناخدای پرتفوی">
+<title>ناخدای پرتفوی · ویجت نرخ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+html,body{margin:0;min-height:100%;background:#05080c}
+body{display:flex;align-items:center;justify-content:center;min-height:100dvh}
+#hmtInstNote{position:fixed;left:12px;right:12px;bottom:12px;color:#b7ddd4;font:12px Tahoma,sans-serif;text-align:center}
+</style>
+</head>
+<body>
+<style id="hmt-rate-widget-css">
+#hmtRateWidget{position:relative;width:min(92vw,236px);font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;direction:rtl;color:#eaf6f3}
+#hmtRateWidget .w{padding:7px 7px 6px;border-radius:18px;position:relative;background:linear-gradient(160deg,#243244 0%,#121a26 42%,#070c14 100%);border:1px solid rgba(0,224,255,.42);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 -8px 16px rgba(0,0,0,.45) inset,0 10px 0 #02060a,0 18px 36px rgba(0,0,0,.65),0 0 28px rgba(0,200,220,.16)}
+#hmtRateWidget .w::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.1),transparent 38%)}
+#hmtRateWidget .top{display:flex;align-items:stretch;gap:5px;position:relative}
+#hmtRateWidget .btn-ref{width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;align-self:center;flex-shrink:0;background:linear-gradient(160deg,#fff6c8 0%,#f0c040 38%,#a56b12 78%,#5a3808);box-shadow:0 4px 0 #3a2505,0 6px 12px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(0,0,0,.25);display:grid;place-items:center}
+#hmtRateWidget .btn-ref:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2505}
+#hmtRateWidget .btn-ref svg{width:13px;height:13px;stroke:#1a0c00;fill:none;stroke-width:2.4}
+#hmtRateWidget .btn-ref.spin svg{animation:hmtsp .55s linear}
+@keyframes hmtsp{to{transform:rotate(360deg)}}
+#hmtRateWidget .rate{flex:1;min-width:0;background:linear-gradient(180deg,#0b121c,#060a10);border-radius:12px;border:1px solid rgba(77,255,210,.22);box-shadow:inset 0 3px 8px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.04);padding:5px}
+#hmtRateWidget .chips{display:flex;gap:3px}
+#hmtRateWidget .chip{flex:1;border:none;cursor:pointer;font-family:inherit;font-size:.58rem;font-weight:800;padding:6px 2px;border-radius:8px;color:#9ad4cb;background:linear-gradient(180deg,#243444,#121a24 60%,#0c1218);box-shadow:0 3px 0 #03080c,inset 0 1px 0 rgba(255,255,255,.12);border:1px solid rgba(77,255,210,.16)}
+#hmtRateWidget .chip:active{transform:translateY(3px);box-shadow:0 0 0 #03080c}
+#hmtRateWidget .chip.on{color:#ffd24a;border-color:rgba(255,210,74,.6);background:linear-gradient(180deg,#4a3814,#1c1408);box-shadow:0 3px 0 #1a1004,0 0 16px rgba(255,200,60,.35),inset 0 1px 0 rgba(255,230,160,.25);transform:translateY(-1px)}
+#hmtRateWidget .price{text-align:center;font-size:.72rem;font-weight:900;color:#4dffd2;max-height:0;overflow:hidden;opacity:0;text-shadow:0 1px 0 #000,0 0 12px rgba(77,255,210,.4);transition:max-height .28s,opacity .22s,margin .22s}
+#hmtRateWidget .price.show{max-height:24px;opacity:1;margin-top:4px}
+#hmtRateWidget .price .u{font-size:.5rem;color:#7a9a94;font-weight:700;margin-right:3px}
+#hmtRateWidget .row{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:7px}
+#hmtRateWidget .sb{flex:1;max-width:42px;height:38px;border:none;border-radius:10px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(165deg,#2a3c50 0%,#162230 50%,#0a121c 100%);border:1px solid rgba(77,255,210,.2);box-shadow:0 4px 0 #02060a,0 6px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)}
+#hmtRateWidget .sb:active{transform:translateY(4px);box-shadow:0 0 0 #02060a}
+#hmtRateWidget .sb svg{width:13px;height:13px;stroke:#4dffd2;fill:none;stroke-width:1.8;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 4px rgba(77,255,210,.45))}
+#hmtRateWidget .sb span{font-size:.46rem;font-weight:800;background:linear-gradient(180deg,#f4fffc,#5ec8b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hmtRateWidget .sb[data-k="vip"] svg{stroke:#ffd24a}
+#hmtRateWidget .sb[data-k="vip"] span{background:linear-gradient(180deg,#fff3bd,#f0c040);-webkit-background-clip:text;background-clip:text}
+#hmtRateWidget .sb[data-k="install"] svg{stroke:#7dffa8}
+#hmtRateWidget .sb[data-k="radar"] svg{stroke:#00e0ff}
+#hmtRateWidget .heart{width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;flex-shrink:0;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 32% 26%,#ffb3c4,transparent 40%),radial-gradient(circle at 68% 72%,#e01848,#3a0614);box-shadow:0 0 0 2px rgba(255,110,150,.5),0 5px 0 #2a0510,0 8px 18px rgba(180,20,60,.55),inset 0 3px 6px rgba(255,220,230,.5),inset 0 -4px 8px rgba(40,0,10,.55)}
+#hmtRateWidget .heart::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 80deg,transparent,rgba(255,90,130,.45),transparent 30%);animation:hmtglow 3.2s linear infinite;pointer-events:none}
+@keyframes hmtglow{to{transform:rotate(360deg)}}
+#hmtRateWidget .heart i{font-style:normal;font-size:1.15rem;position:relative;z-index:1;filter:drop-shadow(0 2px 0 rgba(50,0,12,.6)) drop-shadow(0 0 8px rgba(255,90,130,.7))}
+#hmtRateWidget .heart:active{transform:translateY(3px) scale(.95)}
+#hmtRateWidget .foot{margin-top:7px;padding-top:6px;border-top:1px solid rgba(77,255,210,.14)}
+#hmtRateWidget .eyes{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
+#hmtRateWidget .eye{height:34px;border-radius:50%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#2a3e52 0%,#101820 55%,#05080e 100%);border:1px solid rgba(0,224,255,.28);box-shadow:0 3px 0 #02060a,inset 0 2px 0 rgba(255,255,255,.16),inset 0 -4px 6px rgba(0,0,0,.55),0 0 12px rgba(0,200,255,.12);overflow:hidden}
+#hmtRateWidget .eye::before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;left:18%;top:18%;background:radial-gradient(circle at 35% 35%,#fff,rgba(0,224,255,.55) 45%,transparent 72%);pointer-events:none;filter:blur(.2px)}
+#hmtRateWidget .eye.ist{border-color:rgba(126,184,255,.4);box-shadow:0 3px 0 #02060a,inset 0 2px 0 rgba(255,255,255,.16),inset 0 -4px 6px rgba(0,0,0,.55),0 0 14px rgba(80,140,255,.22)}
+#hmtRateWidget .eye.thr{border-color:rgba(255,210,74,.35);box-shadow:0 3px 0 #02060a,inset 0 2px 0 rgba(255,255,255,.16),inset 0 -4px 6px rgba(0,0,0,.55),0 0 14px rgba(255,200,60,.18)}
+#hmtRateWidget .eye .city{font-size:.38rem;font-weight:800;letter-spacing:.03em;position:relative;z-index:1}
+#hmtRateWidget .eye.thr .city{color:#ffd24a}
+#hmtRateWidget .eye.ist .city{color:#9ec8ff}
+#hmtRateWidget .eye .time{font-size:.52rem;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;position:relative;z-index:1;text-shadow:0 1px 0 #000,0 0 6px rgba(0,224,255,.35)}
+#hmtRateWidget .eye .date{font-size:.32rem;color:#8aa8a2;position:relative;z-index:1;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+#hmtRateWidget .doms{display:flex;flex-direction:column;align-items:center;gap:4px}
+#hmtRateWidget .icons{display:flex;gap:5px}
+#hmtRateWidget .dom{width:26px;height:22px;border-radius:7px;display:grid;place-items:center;text-decoration:none;background:linear-gradient(180deg,#243444,#101820);border:1px solid rgba(77,255,210,.22);box-shadow:0 3px 0 #03080c,inset 0 1px 0 rgba(255,255,255,.1)}
+#hmtRateWidget .dom:active{transform:translateY(3px);box-shadow:0 0 0 #03080c}
+#hmtRateWidget .dom svg{width:13px;height:13px;display:block}
+#hmtRateWidget .nak{display:inline-flex;align-items:center;gap:3px;background:none;border:none;cursor:pointer;font-family:inherit;padding:0}
+#hmtRateWidget .nak svg{width:11px;height:11px;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 4px rgba(255,210,74,.5))}
+#hmtRateWidget .nak .t{font-size:.52rem;font-weight:900;background:linear-gradient(180deg,#fff8d0,#ffd24a 40%,#b8860b 78%,#5c3808);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(90,50,0,.6))}
+#hmtRateWidget .exp{max-height:0;overflow:hidden;opacity:0;transition:max-height .28s,opacity .22s,margin .22s;font-size:.46rem;color:#8aa8a2;text-align:center;line-height:1.45}
+#hmtRateWidget .exp.open{max-height:42px;opacity:1;margin-top:3px}
+#hmtRateWidget .exp strong{color:#d5ece6}
+</style>
+<div id="hmtRateWidget" aria-label="ویجت نرخ">
+  <div class="w">
+    <div class="top">
+      <button type="button" class="btn-ref" id="hmtBtnRef" title="بروزرسانی" aria-label="بروزرسانی"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13-5.2"/><path d="M20 12a8 8 0 0 1-13 5.2"/><path d="M18 4v3.5h-3.5M6 20v-3.5h3.5"/></svg></button>
+      <div class="rate">
+        <div class="chips">
+          <button type="button" class="chip" data-sym="gold">طلا</button>
+          <button type="button" class="chip" data-sym="coin">سکه</button>
+          <button type="button" class="chip" data-sym="usd">دلار</button>
+        </div>
+        <div class="price" id="hmtPrice"></div>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" class="sb" data-k="calc" data-act="calc" title="محاسبه‌گر"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M13 12h3M8 16h3M13 16h3"/></svg><span>محاسبه</span></button>
+      <button type="button" class="sb" data-k="vip" data-act="vip" title="VIP"><svg viewBox="0 0 24 24"><path d="M5 16l2-8 5 4 5-4 2 8H5z"/><path d="M8 20h8"/></svg><span>VIP</span></button>
+      <button type="button" class="heart" id="hmtBtnHeart" title="حمایت" aria-label="حمایت"><i>❤️</i></button>
+      <button type="button" class="sb" data-k="install" id="hmtBtnInstall" title="نصب میانبر"><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg><span>نصب</span></button>
+      <button type="button" class="sb" data-k="radar" data-act="radar" title="رادار"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg><span>رادار</span></button>
+    </div>
+    <div class="foot">
+      <div class="eyes">
+        <div class="eye thr"><div class="city">تهران</div><div class="time" id="hmtClkThr">--:--:--</div><div class="date" id="hmtDateThr"></div></div>
+        <div class="doms">
+          <div class="icons">
+            <a class="dom" href="https://hmt12856.pages.dev/" title="Cloudflare Pages"><svg viewBox="0 0 24 24" fill="#32e6a0"><path d="M12 2.2l7.2 4.1v8.2c0 3.4-2.5 6.5-7.2 8.3-4.7-1.8-7.2-4.9-7.2-8.3V6.3L12 2.2zm0 2.3L7 6.8v7.2c0 2.4 1.7 4.6 5 6.1 3.3-1.5 5-3.7 5-6.1V6.8L12 4.5z"/></svg></a>
+            <a class="dom" href="https://trifoed.github.io/" title="GitHub"><svg viewBox="0 0 16 16" fill="#e6edf3"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+            <a class="dom" href="https://pedram.netlify.app/" title="Netlify"><svg viewBox="0 0 24 24"><path fill="#F48120" d="M16.6 16.2H8.2c-.4 0-.6-.3-.5-.6.2-.8 1-1.4 1.9-1.4h8.2c.7 0 1.1-.5 1-1.1-.1-.5-.6-.9-1.1-.9H7.8c-1.6 0-2.8 1.5-2.4 3.1.3 1.2 1.4 2.1 2.7 2.1h8.9c.3 0 .5-.2.5-.5 0-.4-.3-.7-.9-.7z"/><path fill="#FBAD41" d="M8.4 12.6h7.6c.3 0 .4-.3.3-.5-.3-.8-1-1.3-1.8-1.3H6.7c-.3 0-.4.2-.3.5.3.8 1 1.3 1.9 1.3z"/></svg></a>
+          </div>
+          <button type="button" class="nak" id="hmtBtnNak"><svg viewBox="0 0 48 48"><defs><linearGradient id="hmtHg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bd"/><stop offset=".5" stop-color="#f2bb3c"/><stop offset="1" stop-color="#7a4d09"/></linearGradient></defs><circle cx="24" cy="24" r="17" fill="none" stroke="#3b2303" stroke-width="5"/><circle cx="24" cy="24" r="17" fill="none" stroke="url(#hmtHg)" stroke-width="3"/><circle cx="24" cy="24" r="5.5" fill="url(#hmtHg)"/><g stroke="url(#hmtHg)" stroke-width="2.2" stroke-linecap="round"><path d="M24 7v5M24 36v5M7 24h5M36 24h5"/></g></svg><span class="t">ناخدای پرتفوی</span></button>
+        </div>
+        <div class="eye ist"><div class="city">ISTANBUL</div><div class="time" id="hmtClkIst">--:--:--</div><div class="date" id="hmtDateIst"></div></div>
+      </div>
+      <div class="exp" id="hmtExp">رادار پایش لحظه‌ای بازارهای سرمایه‌پذیر<br><strong>پدرام (حاج اسماعیل) همتی · HMT12856</strong></div>
+    </div>
+  </div>
+</div>
+<script id="hmt-rate-widget-js">
+(function(){
+  var KEYS={gold:'geram18',coin:'sekee',usd:'price_dollar_rl'};
+  var cache={},priceEl=document.getElementById('hmtPrice'),hideT,deferred=null;
+  var dayTr=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  var monTr=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var now=new Date();
+    var ist=new Date(now.getTime()+now.getTimezoneOffset()*60000+3*3600000);
+    var thr=new Date(now.getTime()+now.getTimezoneOffset()*60000+3.5*3600000);
+    var a=document.getElementById('hmtClkIst'); if(a) a.textContent=pad(ist.getHours())+':'+pad(ist.getMinutes())+':'+pad(ist.getSeconds());
+    var b=document.getElementById('hmtDateIst'); if(b) b.textContent=dayTr[ist.getDay()]+' '+ist.getDate()+' '+monTr[ist.getMonth()];
+    var c=document.getElementById('hmtClkThr'); if(c) c.textContent=pad(thr.getHours())+':'+pad(thr.getMinutes())+':'+pad(thr.getSeconds());
+    var d=document.getElementById('hmtDateThr'); if(d){ try{ d.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'short'}).format(thr);}catch(e){ d.textContent=''; } }
+  }
+  tick(); setInterval(tick,1000);
+  function fmt(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'٬')}
+  function parseNum(s){return s==null?0:Number(String(s).replace(/[^\d.]/g,''))||0}
+  function hidePrice(){priceEl.classList.remove('show');document.querySelectorAll('#hmtRateWidget .chip').forEach(function(x){x.classList.remove('on')})}
+  function showPrice(sym,rial){
+    var toman=Math.round(rial/10);
+    priceEl.innerHTML=fmt(toman)+'<span class="u">تومان</span>';
+    priceEl.classList.add('show');
+    document.querySelectorAll('#hmtRateWidget .chip').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-sym')===sym)});
+    clearTimeout(hideT); hideT=setTimeout(hidePrice,4500);
+  }
+  function fetchOne(sym){
+    return fetch('https://api.tgju.org/v1/market/indicator/summary-table-data/'+KEYS[sym],{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+      var v=d&&d.data&&d.data[0]?parseNum(d.data[0][0]):0;
+      if(v>0) cache[sym]=v;
+      return cache[sym]||0;
+    }).catch(function(){return cache[sym]||0});
+  }
+  function refreshAll(){
+    var b=document.getElementById('hmtBtnRef'); if(b) b.classList.add('spin');
+    return Promise.all(['gold','coin','usd'].map(fetchOne)).finally(function(){ setTimeout(function(){ if(b) b.classList.remove('spin'); },400); });
+  }
+  document.querySelectorAll('#hmtRateWidget .chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var s=chip.getAttribute('data-sym');
+      var go=function(v){ if(v) showPrice(s,v); };
+      if(cache[s]) go(cache[s]);
+      fetchOne(s).then(go);
+    });
+  });
+  document.getElementById('hmtBtnRef').addEventListener('click',function(){
+    refreshAll().then(function(){
+      var on=document.querySelector('#hmtRateWidget .chip.on');
+      if(on && cache[on.getAttribute('data-sym')]) showPrice(on.getAttribute('data-sym'), cache[on.getAttribute('data-sym')]);
+    });
+  });
+  function openPay(){
+    var gate=document.getElementById('hmtPayGate');
+    if(!gate) return;
+    gate.style.display='block';
+    try{gate.removeAttribute('hidden');}catch(e){}
+    ['hmtPayCardBox','hmtPayCryptoBox'].forEach(function(id){var b=document.getElementById(id); if(b){b.hidden=false;b.style.display='block';}});
+    setTimeout(function(){try{gate.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){gate.scrollIntoView(true);}},40);
+  }
+  function openCalc(){ location.href='../?hmt-open=calc#view-radar'; }
+  document.getElementById('hmtBtnHeart').addEventListener('click', openPay);
+  document.querySelector('#hmtRateWidget .sb[data-act="calc"]').addEventListener('click', openCalc);
+  document.querySelector('#hmtRateWidget .sb[data-act="vip"]').addEventListener('click', function(){ location.href='../?hmt-open=vip#view-vip'; });
+  document.querySelector('#hmtRateWidget .sb[data-act="radar"]').addEventListener('click', function(){ location.href='../#view-radar'; });
+  document.getElementById('hmtBtnNak').addEventListener('click',function(){
+    var box=document.getElementById('hmtExp');
+    var o=box.classList.toggle('open');
+    if(o){ clearTimeout(box._t); box._t=setTimeout(function(){ box.classList.remove('open'); },5000); }
+  });
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; window.__hmtInstall=e; });
+  var installBtn=document.getElementById('hmtBtnInstall');
+  function installed(){
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true || localStorage.getItem('hmt-pwa-installed')==='1';
+  }
+  function setInstallLabel(){
+    if(installed()){
+      installBtn.title='حکیمانه'; installBtn.setAttribute('data-k','wisdom');
+      installBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/><circle cx="18" cy="12" r="2"/></svg><span>حکیمانه</span>';
+    }else{
+      installBtn.title='نصب'; installBtn.setAttribute('data-k','install');
+      installBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg><span>نصب</span>';
+    }
+  }
+  installBtn.addEventListener('click',function(){
+    if(installed()){ location.href='../?hmt-open=quotes#view-radar'; return; }
+    if(window.__hmtInstall){
+      window.__hmtInstall.prompt();
+      window.__hmtInstall.userChoice.then(function(choice){ if(choice && choice.outcome==='accepted') installBtn.querySelector('span').textContent='در حال نصب'; });
+      return;
+    }
+    var note=document.getElementById('hmtInstNote'); if(note) note.hidden=false;
+  });
+  window.addEventListener('appinstalled',function(){try{localStorage.setItem('hmt-pwa-installed','1');}catch(e){} setInstallLabel();});
+  setInstallLabel();
+  refreshAll();
+})();
+</script>
+<p id="hmtInstNote" hidden>برای افزودن به صفحهٔ اصلی: در Chrome منوی سه‌نقطه ← Install app یا Add to Home screen؛ در Safari گزینهٔ Share ← Add to Home Screen را انتخاب کنید.</p>
+<script>
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__hmtInstall=e;if(/[?&]install=1/.test(location.search)){e.prompt();}});
+</script>
+</body></html>

@@ -1,0 +1,1 @@
+{"version":1,"include":["/*"],"exclude":["/js/*","/css/*","/photos/*","/widget/*","/*.png","/*.jpg","/*.jpeg","/*.webp","/*.svg","/*.ico","/*.css","/*.woff2","/manifest.json","/sw.js","/offline","/offline.html","/robots.txt","/sitemap.xml"]}

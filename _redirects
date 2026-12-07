@@ -1,0 +1,13 @@
+# ورودی سایت: index.html (سکان). Pages آدرس‌های .html را به نسخه‌ی بدون پسوند هدایت می‌کند؛ هر دو شکل پوشش داده شده‌اند.
+/owner-settings /owner-panel 301
+/owner-settings.html /owner-panel 301
+/owner-members /owner-panel 301
+/owner-members.html /owner-panel 301
+/gates/encyclopedia /gates/writing 301
+/gates/encyclopedia.html /gates/writing 301
+/membership /dashboard 301
+/membership.html /dashboard 301
+/symbol/* /symbol 200
+
+/owner /owner-panel 301
+/owner.html /owner-panel 301

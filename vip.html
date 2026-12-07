@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>میز ویژه ناخدا (VIP) | ابزار ریسک، حباب سکه و شاخص‌ها | ناخدای پرتفوی</title><meta name="description" content="میز ویژه‌ی ناخدا: اندازه‌ی موقعیت و ریسک به ریوارد، حباب سکه، دلار ضمنی، RSI و MACD و یادداشت‌های ناخدا. آموزشی است، نه توصیه‌ی مالی.">
+<link rel="canonical" href="https://hmt12856.pages.dev/vip.html"><meta name="theme-color" content="#050811">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -10%,#1a1530,#050811 60%);color:#e8f4ff;line-height:1.8;padding:0 12px 120px;min-height:100vh}@media(min-width:900px){body{padding:0 190px 40px}}
+main{max-width:760px;margin:0 auto}h1{color:#f5b942;font-size:1.25rem;margin:14px 0 4px}a{color:#00e5ff}.sub{color:#8aa0b8;font-size:.76rem;margin-bottom:8px}.msg{font-size:.84rem;color:#f5b942;min-height:1.2em}</style>
+<style>#deskExtra .dc{background:#0b1727;border:1px solid rgba(0,229,255,.22);border-radius:14px;padding:12px;margin:10px 0}#deskExtra h3{font-size:.92rem;color:#f5b942;margin-bottom:6px}#deskExtra label{display:block;font-size:.72rem;color:#8aa0b8;margin-top:6px}#deskExtra input,#deskExtra textarea{width:100%;font:inherit;font-size:.82rem;padding:9px;border-radius:10px;border:1px solid rgba(0,229,255,.25);background:#061018;color:#e8f4ff}#deskExtra .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#deskExtra .out{margin-top:8px;font-size:.8rem;color:#bfe9f3;line-height:1.9}#deskExtra .pend{border-style:dashed;color:#8aa0b8}#deskExtra .pend b{color:#f0b429}#deskExtra small{color:#8aa0b8;font-size:.68rem;display:block;margin-top:6px}#deskExtra button{margin-top:8px}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/hmt-theme.css"></head><body>
+<main><nav style="margin-top:10px"><a href="/dashboard.html">← داشبورد</a></nav><h1>میز ویژه ناخدا (VIP)</h1><div class="sub">ابزارهای ریسک و تحلیل، یادداشت‌های ناخدا و ساختار پرتفوی. برای همه‌ی اعضای گروه آزاد است. آموزشی است، نه توصیه‌ی مالی.</div>
+<div id="deskBody" style="white-space:pre-wrap"></div><div class="msg" id="deskNote"></div><div id="deskExtra"></div></main>
+<script src="/js/hmt-calcs.js"></script>
+<script>
+function renderDesk(j){var X=document.getElementById("deskExtra");X.textContent="";var C=window.HMT_CALCS;
+function fa(n,d){try{return Number(n).toLocaleString("fa-IR",{maximumFractionDigits:d==null?2:d})}catch(e){return n}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function card(title){var c=el("div","dc");c.appendChild(el("h3",null,title));X.appendChild(c);return c}
+function field(c,lab,id,ph){c.appendChild(el("label",null,lab));var i=el("input");i.id=id;i.inputMode="decimal";i.placeholder=ph||"";i.autocomplete="off";c.appendChild(i);return i}
+function val(id){return document.getElementById(id).value}
+function btn(c,t,f){var b=el("button",null,t);b.type="button";b.onclick=f;c.appendChild(b);var o=el("div","out");c.appendChild(o);return o}
+// ۱) یادداشت‌های VIP (سمت سرور، فقط پس از مجوز)
+var nc=card("یادداشت‌های VIP");
+if(!j.notes||!j.notes.length)nc.appendChild(el("p","out","یادداشتی هنوز ثبت نشده است."));
+else j.notes.forEach(function(n){var d=el("div","out");d.appendChild(el("b",null,n.symbol));d.appendChild(el("div",null,"ورود: "+(n.entryZone||"—")+" · هدف: "+(n.target||"—")+" · حمایت: "+(n.support||"—")));if(n.note)d.appendChild(el("div",null,n.note));nc.appendChild(d)});
+nc.appendChild(el("small",null,"آموزشی است، نه توصیه‌ی مالی."));
+// ۲) اندازه‌ی موقعیت و ریسک به ریوارد
+var pc=card("اندازه‌ی موقعیت و ریسک به ریوارد");var r1=el("div","row2");pc.appendChild(r1);
+field(pc,"سرمایه","pc","مثلاً 100000000");field(pc,"درصد ریسک هر معامله","pr","2");field(pc,"قیمت ورود","pe","");field(pc,"حدضرر","ps","");field(pc,"هدف (اختیاری)","pt","");field(pc,"کارمزد رفت‌وبرگشت ٪ (اختیاری)","pf","0");
+var po=btn(pc,"محاسبه",function(){var p=C.positionSize({capital:val("pc"),riskPct:val("pr"),entry:val("pe"),stop:val("ps"),feePct:val("pf")});if(p.error){po.textContent=p.error;return}
+ var t=p.side+" · حداکثر زیان مجاز: "+fa(p.maxLoss,0)+" · تعداد: "+fa(p.qty,0)+" · ارزش موقعیت: "+fa(p.value,0)+" ("+fa(p.capitalPct,1)+"٪ سرمایه) · فاصله‌ی حدضرر: "+fa(p.stopDistPct)+"٪";
+ if(val("pt")){var q=C.riskReward({entry:val("pe"),stop:val("ps"),target:val("pt")});t+=q.error?" · "+q.error:" · ریسک به ریوارد: 1 به "+fa(q.ratio)}po.textContent=t});
+// ۳) حباب سکه و دلار ضمنی
+var bc=card("حباب سکه و دلار ضمنی طلا");field(bc,"قیمت سکه امامی","bk","");field(bc,"قیمت هر گرم طلای ۱۸ عیار","bg","");field(bc,"انس جهانی طلا (دلار؛ برای دلار ضمنی)","bo","");
+var bo=btn(bc,"محاسبه",function(){var c=C.coinBubble({coin:val("bk"),gold18:val("bg")}),s=[];if(c.error)s.push(c.error);else s.push("ارزش ذاتی: "+fa(c.intrinsic,0)+" · حباب: "+fa(c.bubble,0)+" ("+fa(c.bubblePct)+"٪)");
+ if(val("bo")){var d=C.impliedDollar({gold18:val("bg"),ounceUsd:val("bo")});s.push(d.error||("دلار ضمنی طلا: "+fa(d.rate,0)))}bo.textContent=s.join(" — ")});
+bc.appendChild(el("small",null,"ارزش ذاتی = قیمت گرم طلای ۱۸ × "+C.COIN_FACTOR+" (۸٫۱۳۳ گرم × ۰٫۹ ÷ ۰٫۷۵). برآورد آموزشی؛ بدون هزینه‌ی ضرب و حق‌الزحمه."));
+// ۴) شاخص‌های تکنیکال از روی قیمت‌های واردشده
+var ic=card("شاخص‌های تکنیکال (آموزشی) — از روی قیمت‌های خودتان");ic.appendChild(el("label",null,"قیمت‌های پایانی به ترتیب زمان (جدا شده با فاصله، ویرگول یا خط جدید)"));var ta=el("textarea");ta.id="ip";ta.rows=3;ic.appendChild(ta);field(ic,"دوره‌ی میانگین","in","14");
+var io=btn(ic,"محاسبه",function(){var a=C.parse(ta.value),n=parseInt(val("in"),10)||14,s=[],f=function(k,v){s.push(k+": "+(v?fa(v[v.length-1]):"داده‌ی کافی نیست"))};
+ if(!a.length||a.some(function(x){return !(x>0)}))return io.textContent="قیمت‌ها نامعتبر است (فقط عدد مثبت).";f("SMA("+n+")",C.sma(a,n));f("EMA("+n+")",C.ema(a,n));f("RSI("+n+")",C.rsi(a,n));var m=C.macd(a);s.push(m&&m.hist.length?"MACD: "+fa(m.macd[m.macd.length-1])+" · سیگنال: "+fa(m.signal[m.signal.length-1])+" · هیستوگرام: "+fa(m.hist[m.hist.length-1]):"MACD: حداقل ۳۵ قیمت لازم است");io.textContent=s.join(" | ")});
+ic.appendChild(el("small",null,"عدد خام، سیگنال خرید/فروش نیست؛ فقط چارچوب خوانش."));
+// ۵) ساختار پرتفوی (از فایل ساختار؛ بدون ریال و تعداد سهم)
+if(j.structure){var s=j.structure,sc=card("ساختارپلاس · روایت پرتفوی");var o=el("div","out");o.textContent=fa(s.n,0)+" نماد · نرخ برد "+fa(s.win,1)+"٪ · مثبت: "+fa(s.pos,0)+" · منفی: "+fa(s.neg,0)+" · ثابت: "+fa(s.flat,0);sc.appendChild(o);
+ (s.sectors||[]).forEach(function(x){sc.appendChild(el("div","out",x.name+": "+fa(x.n,0)+" نماد · برد "+fa(x.win,1)+"٪"))});sc.appendChild(el("small",null,s.note||""))}
+// ۶) بخش‌های نیازمند منبع داده (صادقانه)
+var pd=card("بخش‌هایی که هنوز به منبع داده متصل نیستند");(j.pending||[]).forEach(function(x){var d=el("div","dc pend");d.appendChild(el("b",null,x.title));d.appendChild(el("div",null,"نیازمند: "+x.needs));pd.appendChild(d)});
+}
+</script>
+<script>fetch("/api/vip/desk",{credentials:"same-origin"}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})}).then(function(j){
+ if(j._s!==200){document.getElementById("deskNote").textContent="میز ویژه در حال حاضر در دسترس نیست.";return}
+ document.getElementById("deskBody").textContent=j.body||"";document.getElementById("deskNote").textContent=j.body?"":"";renderDesk(j)}).catch(function(){document.getElementById("deskNote").textContent="قطع ارتباط با سرور"});</script>
+<script src="/js/hmt-boot.js"></script><script src="/js/hmt-dock.js"></script><script src="/js/hmt-timebar.js"></script></body></html>
