@@ -220,12 +220,35 @@ a{color:var(--teal);text-decoration:none}
     var i=0;setInterval(function(){if(!quotes.length)return;i=(i+1)%quotes.length;document.getElementById('quoteText').textContent=quotes[i].text||'';document.getElementById('quoteAuthor').textContent=quotes[i].author||'';},16000);
   }).catch(function(){});
 
+  function asText(x){
+    if(x==null)return '';
+    if(typeof x==='string')return x;
+    if(Array.isArray(x))return asText(x[0]);
+    if(typeof x==='object')return x.text||x.fa||x.ar||x.poem||x.value||'';
+    return String(x);
+  }
   fetch('/data/daily-seed.json').then(function(r){return r.json();}).then(function(d){
-    if(d.poem){poems=Array.isArray(d.poem)?d.poem:[d.poem];}
-    if(d.ayah){document.getElementById('ayahAr').textContent=d.ayah.ar||d.ayah.text||'';document.getElementById('ayahFa').textContent=d.ayah.fa||'';document.getElementById('ayahMeta').textContent=(d.ayah.ref||'')+(d.ayah.note?(' · '+d.ayah.note):'');}
-    if(d.hikmat){document.getElementById('hikmat').textContent=(typeof d.hikmat==='string')?d.hikmat:(d.hikmat.text||'');}
-    if(d.quote&&!quotes.length){document.getElementById('quoteText').textContent=d.quote.text||d.quote;document.getElementById('quoteAuthor').textContent=d.quote.author||'';}
-    var pi=0;document.getElementById('poem').textContent=poems[0]||'';setInterval(function(){pi=(pi+1)%poems.length;document.getElementById('poem').textContent=poems[pi];},14000);
+    if(d.poem){
+      var raw=Array.isArray(d.poem)?d.poem:[d.poem];
+      poems=raw.map(asText).filter(Boolean);
+      if(!poems.length)poems=['اِی نامِ تو بهترین سرآغاز / بی‌نامِ تو، نامه کِی کُنَم باز'];
+    }
+    var ayah=Array.isArray(d.ayah)?d.ayah[0]:d.ayah;
+    if(ayah){
+      document.getElementById('ayahAr').textContent=ayah.ar||ayah.text||'';
+      document.getElementById('ayahFa').textContent=ayah.fa||'';
+      var ref=(ayah.surahName||'')+(ayah.ayah?(' · آیه '+ayah.ayah):'')+(ayah.note?(' · '+ayah.note):'');
+      document.getElementById('ayahMeta').textContent=ref;
+    }
+    var hk=Array.isArray(d.hikmat)?d.hikmat[0]:d.hikmat;
+    if(hk){document.getElementById('hikmat').textContent=asText(hk);}
+    if(d.quote&&!quotes.length){
+      var q=Array.isArray(d.quote)?d.quote[0]:d.quote;
+      document.getElementById('quoteText').textContent=asText(q);
+      document.getElementById('quoteAuthor').textContent=(q&&q.author)||'';
+    }
+    var pi=0;document.getElementById('poem').textContent=poems[0]||'';
+    setInterval(function(){pi=(pi+1)%poems.length;document.getElementById('poem').textContent=poems[pi];},14000);
   }).catch(function(){document.getElementById('poem').textContent=poems[0];});
 
   fetch('/data/services.json').then(function(r){return r.json();}).then(function(j){
