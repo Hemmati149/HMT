@@ -28,9 +28,13 @@ a{color:var(--teal);text-decoration:none}
 .clk{background:#04110f;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:.66rem;direction:ltr}
 .clk b{color:var(--gold);font-variant-numeric:tabular-nums}
 .poem{margin:6px 0 8px;text-align:center;font-family:Amiri,serif;color:var(--gold);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ticker-wrap{height:30px;overflow:hidden;background:#02100e;border-top:1px solid rgba(25,230,180,.12)}
-.ticker{display:inline-block;white-space:nowrap;line-height:30px;padding-left:100%;color:var(--teal);font:700 12px ui-monospace,Consolas,monospace;animation:tick 70s linear infinite}
-@keyframes tick{to{transform:translateX(-100%)}}
+.ticker-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px 8px;background:#02100e;border-top:1px solid rgba(25,230,180,.12)}
+.ticker-lane{display:flex;align-items:center;gap:8px;min-width:0;min-height:28px;padding:3px 8px;border:1px solid rgba(25,230,180,.12);border-radius:8px;background:rgba(5,24,20,.72);font-size:.66rem}
+.ticker-lane b{flex:0 0 48px;color:var(--gold);font-size:.68rem}
+.ticker-lane span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--teal);font-variant-numeric:tabular-nums}
+.ticker-lane[data-state="STALE"] span{color:#fbbf24}
+.ticker-lane[data-state="UNAVAILABLE"] span{color:#8eb5ab}
+@media(max-width:480px){.ticker-board{grid-template-columns:1fr}.ticker-lane{min-height:26px}}
 .pad{padding:12px}
 .hero h1{margin:0;color:var(--gold);font-size:1.25rem}
 .hero p{margin:6px 0 0;color:var(--dim);font-size:.78rem;line-height:1.55}
@@ -100,7 +104,12 @@ a{color:var(--teal);text-decoration:none}
     </div>
     <div class="poem" id="poem">…</div>
   </div>
-  <div class="ticker-wrap"><div class="ticker" id="ticker">HMT12856 · بارگذاری تیکر…</div></div>
+  <section class="ticker-board" id="tickerBoard" aria-label="چهار تیکر مستقل بازار">
+    <div class="ticker-lane" data-market="bourse"><b>بورس</b><span id="ticker-bourse">در انتظار دادهٔ معتبر بورس…</span></div>
+    <div class="ticker-lane" data-market="crypto"><b>رمزارز</b><span id="ticker-crypto">در انتظار دادهٔ معتبر رمزارز…</span></div>
+    <div class="ticker-lane" data-market="metals"><b>فلزات</b><span id="ticker-metals">در انتظار دادهٔ معتبر فلزات…</span></div>
+    <div class="ticker-lane" data-market="news"><b>اخبار</b><span id="ticker-news">در انتظار خبر تأییدشده…</span></div>
+  </section>
 </header>
 <main class="pad">
   <div class="hero">
@@ -199,7 +208,6 @@ a{color:var(--teal);text-decoration:none}
     }).join('')||'<div class="hmw-card"><small>نرخ</small><strong>—</strong><em>بدون داده</em></div>';
     var parts=['HMT12856','ناخدای پرتفوی','عرشه فرماندهی'];
     items.forEach(function(it){parts.push((it.title||it.id)+' '+money(firstPrice(it)));});
-    document.getElementById('ticker').textContent=parts.join('  •  ')+'  •  ';
     document.getElementById('pulse').textContent='نبض بازار: '+(items.slice(0,6).map(function(it){return (it.title||'')+' '+money(firstPrice(it));}).join(' · ')||'در انتظار داده');
   }
   function paintEngines(tasks){
@@ -210,6 +218,25 @@ a{color:var(--teal);text-decoration:none}
     }).join('')||'<div class="eng"><b>موتورها</b><em>…</em></div>';
   }
   function applyBoot(B){if(!B)return;paintEngines(B.tasks);var rates=B.data&&B.data.rates;var items=rates&&(rates.items||rates.rates||rates);if(Array.isArray(items))paintRates(items);}
+  // چهار تیکر از API مستقل؛ مقدار فقط با منبع و زمان معتبر نمایش داده می‌شود.
+  var tickerLabels={bourse:'بورس',crypto:'رمزارز',metals:'فلزات',news:'اخبار'};
+  function tickerText(item){
+    if(!item||item.status==='UNAVAILABLE')return 'منبع متصل نیست؛ دادهٔ زنده در دسترس نیست';
+    var parts=[];
+    if(item.title||item.symbol)parts.push(item.title||item.symbol);
+    if(item.value!=null)parts.push(Number(item.value).toLocaleString('fa-IR')+(item.unit?' '+item.unit:''));
+    if(item.change!=null)parts.push((Number(item.change)>0?'+':'')+String(item.change)+'%');
+    if(item.sourceName)parts.push('منبع: '+item.sourceName);
+    if(item.sourceTime)parts.push('زمان: '+new Date(item.sourceTime).toLocaleString('fa-IR'));
+    if(item.status==='STALE')parts.push('داده قدیمی');
+    return parts.join(' · ')||'دادهٔ معتبر ناقص است';
+  }
+  function loadTickers(){
+    fetch('/api/ticker',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('ticker unavailable');return r.json();}).then(function(j){
+      (j.items||[]).forEach(function(it){var node=document.getElementById('ticker-'+it.market);if(!node)return;node.textContent=tickerText(it);var lane=node.closest('.ticker-lane');if(lane)lane.dataset.state=it.status||'UNAVAILABLE';});
+    }).catch(function(){Object.keys(tickerLabels).forEach(function(k){var n=document.getElementById('ticker-'+k);if(n)n.textContent='وضعیت منبع قابل دریافت نیست';var l=n&&n.closest('.ticker-lane');if(l)l.dataset.state='UNAVAILABLE';});});
+  }
+  loadTickers();setInterval(loadTickers,60000);
 
   // poems + quotes rotation
   var poems=['اِی نامِ تو بهترین سرآغاز / بی‌نامِ تو، نامه کِی کُنَم باز'];

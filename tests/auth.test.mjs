@@ -58,8 +58,8 @@ for (let i = 0; i < 5; i++) assert.equal((await post("owner1", "wrong")).status,
 r = await post("owner1", "pw-test-123"); assert.equal(r.status, 429); assert((await r.json()).retryAfterSec > 800); ok("قفل ۱۵ دقیقه‌ای پس از ۵ شکست (حتی با رمز درست)");
 
 // ۶) تیکر صادق: بدون KV هیچ قیمتی ساخته نمی‌شود
-const t = await (await ticker({ env: {} })).json(); assert.equal(t.items.length, 4); assert(t.items.every((i) => i.status === "UNAVAILABLE" && i.value === undefined)); ok("چهار تیکر: UNAVAILABLE بدون منبع، بدون عدد ساختگی");
+const t = await (await ticker({ env: {} })).json(); assert.deepEqual(t.items.map((i) => i.market), ["bourse", "crypto", "metals", "news"]); assert(t.items.every((i) => i.status === "UNAVAILABLE" && i.value === undefined)); ok("چهار تیکر مستقل بورس/رمزارز/فلزات/اخبار: UNAVAILABLE بدون منبع، بدون عدد ساختگی");
 const old = new Date(Date.now() - 3600e3).toISOString();
-const kv = { get: async (k) => k === "ticker:crypto" ? JSON.stringify({ value: 1, unit: "USD", fetchedAt: old, status: "OK" }) : null };
+const kv = { get: async (k) => k === "ticker:crypto" ? JSON.stringify({ value: 1, unit: "USD", sourceName: "Test Provider", fetchedAt: old, status: "OK" }) : null };
 const t2 = await (await ticker({ env: { HMT_KV: kv } })).json(); assert.equal(t2.items.find((i) => i.market === "crypto").status, "STALE"); ok("داده قدیمی STALE علامت می‌خورد");
 console.log(`\n${pass} آزمون موفق`);
